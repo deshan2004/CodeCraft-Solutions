@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 @import "tailwindcss";
 
@@ -14,26 +14,117 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-navy-900 text-gray-100 font-sans antialiased;
+    @apply bg-navy-900 text-gray-100 font-sans antialiased overflow-x-hidden;
+  }
+}
+
+@keyframes gearSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes gradientFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
   }
 }
 
 @layer utilities {
   .text-glow-cyan {
-    text-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+    text-shadow: 0 0 14px rgba(34, 211, 238, 0.5);
   }
   .text-glow-green {
-    text-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+    text-shadow: 0 0 14px rgba(74, 222, 128, 0.5);
   }
   .bg-glow-cyan {
-    box-shadow: 0 0 15px rgba(34, 211, 238, 0.5);
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.45);
   }
   .bg-glow-green {
-    box-shadow: 0 0 15px rgba(74, 222, 128, 0.5);
+    box-shadow: 0 0 20px rgba(74, 222, 128, 0.45);
   }
-  
+
   .glass-panel {
     @apply bg-navy-800/60 backdrop-blur-md border border-gray-700/50;
+  }
+
+  .cyber-grid {
+    background-size: 48px 48px;
+    background-image:
+      linear-gradient(to right, rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+  }
+
+  .animate-gear-slow {
+    animation: gearSpin 18s linear infinite;
+  }
+
+  .animate-gear-fast {
+    animation: gearSpin 3.2s linear infinite;
+  }
+
+  .animate-orbit {
+    animation: gearSpin 28s linear infinite;
+  }
+
+  .animate-orbit-reverse {
+    animation: orbitSpinReverse 22s linear infinite;
+  }
+
+  .animate-float {
+    animation: floatSlow 5s ease-in-out infinite;
+  }
+
+  .animate-pulse-ring {
+    animation: pulseRing 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+
+  .animate-gradient-text {
+    background-size: 200% 200%;
+    animation: gradientFlow 6s ease infinite;
   }
 }
