@@ -26,7 +26,8 @@ import {
   Star,
   Layers,
   Gamepad2,
-  Flame
+  Flame,
+  Play
 } from 'lucide-react';
 import {
   CodeCraftIcon,
@@ -40,6 +41,7 @@ import {
   SpotlightCard,
   TechMarquee
 } from './components/MotionPrimitives';
+import { PromoVideoShowcase } from './components/PromoVideoShowcase';
 
 interface ProjectItem {
   name: string;
@@ -484,6 +486,7 @@ function App() {
   const [activeTechTab, setActiveTechTab] = useState<string>('all');
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [playWithSoundSignal, setPlayWithSoundSignal] = useState(0);
 
   // Contact Form State
   const [formData, setFormData] = useState({
@@ -508,6 +511,7 @@ function App() {
 
       const sectionIds = [
         'about',
+        'showreel',
         'services',
         'tech',
         'projects',
@@ -618,6 +622,7 @@ function App() {
 
   const navLinks = [
     { href: '#about', id: 'about', label: 'About' },
+    { href: '#showreel', id: 'showreel', label: 'Showreel' },
     { href: '#services', id: 'services', label: 'Services' },
     { href: '#tech', id: 'tech', label: 'Tech Stack' },
     { href: '#projects', id: 'projects', label: 'Projects' },
@@ -796,21 +801,31 @@ function App() {
                 drive your success.
               </p>
 
-              <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+              <div className="flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start gap-3.5">
                 <a
                   href="#contact"
-                  className="shimmer-btn px-8 py-4 rounded-xl font-bold text-navy-900 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:opacity-95 transition-all duration-300 shadow-[0_0_24px_rgba(34,211,238,0.4)] hover:shadow-[0_0_34px_rgba(34,211,238,0.65)] flex items-center justify-center group"
+                  className="shimmer-btn px-7 py-4 rounded-xl font-bold text-navy-900 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:opacity-95 transition-all duration-300 shadow-[0_0_24px_rgba(34,211,238,0.4)] hover:shadow-[0_0_34px_rgba(34,211,238,0.65)] flex items-center justify-center group"
                 >
                   Get a Free Quote
                   <ChevronRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </a>
                 <a
+                  href="#showreel"
+                  onClick={() => setPlayWithSoundSignal((s) => s + 1)}
+                  className="px-6 py-4 rounded-xl font-bold text-white border border-cyan-500/45 hover:border-cyan-400 hover:bg-cyan-500/10 transition-all duration-300 glass-panel flex items-center justify-center gap-2.5 group"
+                >
+                  <span className="w-7 h-7 rounded-full bg-gradient-to-r from-cyan-400 to-green-400 text-navy-900 flex items-center justify-center shadow-[0_0_12px_rgba(34,211,238,0.5)] group-hover:scale-110 transition-transform">
+                    <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                  </span>
+                  Watch Showreel
+                </a>
+                <a
                   href="https://deshansiriwardhana.me/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-8 py-4 rounded-xl font-bold text-white border border-gray-700 hover:border-cyan-400 hover:text-cyan-400 transition-all duration-300 glass-panel flex items-center justify-center gap-2"
+                  className="px-6 py-4 rounded-xl font-bold text-gray-200 border border-gray-700 hover:border-cyan-400 hover:text-cyan-400 transition-all duration-300 glass-panel flex items-center justify-center gap-2"
                 >
-                  View My Portfolio
+                  View Portfolio
                   <ExternalLink className="w-4 h-4" />
                 </a>
               </div>
@@ -929,6 +944,9 @@ function App() {
           </div>
         </div>
       </section>
+
+      {/* 2.5 Official 30s Brand Showreel Cinema Section */}
+      <PromoVideoShowcase playWithSoundSignal={playWithSoundSignal} />
 
       {/* 3. Services Section with Interactive Spotlight Cards */}
       <section id="services" className="py-24 relative">
