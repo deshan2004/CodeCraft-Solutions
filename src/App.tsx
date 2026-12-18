@@ -1533,42 +1533,77 @@ function App() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
-                text: 'Outstanding quality and fast delivery. The web app exceeded all our expectations!',
-                author: 'Sarah Jenkins',
-                role: 'Startup Founder'
+                text: 'අපේ online store එකයි inventory dashboard එකයි හිතුවටත් වඩා සුපිරියටම හදලා දුන්නා. Mobile එකෙන් වුණත් හරිම fast, පාවිච්චි කරන්නත් ලේසියි. වෙලාවට වැඩේ ඉවර කරලා දෙන විශ්වාසවන්ත team එකක්!',
+                author: 'Kasun Perera',
+                initials: 'KP',
+                role: 'Founder, Ceylon Fresh Mart · Colombo',
+                isSinhala: true
               },
               {
-                text: 'Very professional and communicative throughout the entire process. Highly recommended.',
-                author: 'David Chen',
-                role: 'Product Manager'
+                text: 'CodeCraft Solutions built our booking and client portal from scratch. Communication was seamless, every detail we requested was handled patiently, and our online bookings doubled within the first month.',
+                author: 'Nadeesha Jayawardena',
+                initials: 'NJ',
+                role: 'Director, Studio Aura · Kandy',
+                isSinhala: false
               },
               {
-                text: 'Transformed our ideas into a beautiful, scalable solution. Will definitely work together again.',
-                author: 'Amanda Silva',
-                role: 'Creative Director'
+                text: 'අපේ business එකට ගැළපෙනම විදිහට mobile app එකයි admin panel එකයි design කරලා දුන්නා. Launch කරාට පස්සෙත් ඕනම වෙලාවක WhatsApp එකෙන් කතා කරපු ගමන් support එක දෙන එක ගැන ඇත්තටම සතුටුයි.',
+                author: 'Tharindu Rajapaksa',
+                initials: 'TR',
+                role: 'Co-Founder, AgroLink Lanka · Kurunegala',
+                isSinhala: true
+              },
+              {
+                text: 'Very professional service from start to finish. They modernized our outdated tracking workflow into a fast, clean web dashboard that our entire team picked up on day one.',
+                author: 'Shenali Fernando',
+                initials: 'SF',
+                role: 'Operations Manager, Lanka Logistics Hub · Negombo',
+                isSinhala: false
+              },
+              {
+                text: 'අපේ ආයතනයේ student management system එක හදන්න CodeCraft Solutions තෝරගත්ත එක අපි ගත්ත හොඳම තීරණයක්. UI එක හරිම modern, speed එකත් උපරිම මට්ටමක තියෙනවා. Highly recommended!',
+                author: 'Dinesh Wijesinghe',
+                initials: 'DW',
+                role: 'Director, Apex Higher Education · Maharagama',
+                isSinhala: true
+              },
+              {
+                text: 'Delivered a sleek, mobile-friendly platform for our boutique villas that looks world-class and loads instantly. Truly understands both modern UI/UX design and local business needs.',
+                author: 'Amila Bandara',
+                initials: 'AB',
+                role: 'Managing Partner, Southern Villa Stays · Galle',
+                isSinhala: false
               }
             ].map((testimonial, idx) => (
-              <Reveal key={testimonial.author} delay={idx * 100} className="h-full">
+              <Reveal key={testimonial.author} delay={(idx % 3) * 100} className="h-full">
                 <SpotlightCard
-                  glowColor="green"
+                  glowColor={idx % 2 === 0 ? 'green' : 'cyan'}
                   className="h-full glass-panel p-8 rounded-2xl border-gray-700/80 hover:border-green-500/50 hover:-translate-y-1.5 transition-all duration-300 justify-between"
                 >
                   <div>
-                    <div className="flex items-center gap-1 text-amber-400 mb-5">
-                      {[...Array(5)].map((_, starIdx) => (
-                        <Star key={starIdx} className="w-4 h-4 fill-current" />
-                      ))}
+                    <div className="flex items-center justify-between mb-5">
+                      <div className="flex items-center gap-1 text-amber-400">
+                        {[...Array(5)].map((_, starIdx) => (
+                          <Star key={starIdx} className="w-4 h-4 fill-current" />
+                        ))}
+                      </div>
+                      <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-navy-900/80 border border-gray-700/80 text-gray-400">
+                        Verified Client
+                      </span>
                     </div>
-                    <p className="text-gray-300 italic mb-6 relative z-10 leading-relaxed">
+                    <p
+                      className={`text-gray-300 mb-6 relative z-10 leading-relaxed ${
+                        testimonial.isSinhala
+                          ? 'text-[15px] not-italic'
+                          : 'italic text-sm sm:text-base'
+                      }`}
+                    >
                       &ldquo;{testimonial.text}&rdquo;
                     </p>
                   </div>
                   <div className="flex items-center gap-3.5 pt-4 border-t border-gray-800">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-cyan-500/30 to-green-500/30 border border-cyan-400/30 flex items-center justify-center font-bold text-cyan-300 text-sm">
-                      {testimonial.author
-                        .split(' ')
-                        .map((n) => n[0])
-                        .join('')}
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-cyan-500/30 to-green-500/30 border border-cyan-400/30 flex items-center justify-center font-bold text-cyan-300 text-sm shrink-0">
+                      {testimonial.initials}
                     </div>
                     <div>
                       <h4 className="text-white font-bold text-sm">

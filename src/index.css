@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap');
 
 @import "tailwindcss";
 
@@ -10,7 +10,7 @@
   --color-cyan-500: #06b6d4;
   --color-green-400: #4ade80;
   --color-green-500: #22c55e;
-  --font-sans: 'Inter', sans-serif;
+  --font-sans: 'Inter', 'Noto Sans Sinhala', sans-serif;
 }
 
 @layer base {
