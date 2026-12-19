@@ -11,23 +11,23 @@ import {
   VolumeX,
   Maximize2,
   RotateCcw,
-  Sparkles,
   Film
 } from 'lucide-react';
 import { Reveal } from './MotionPrimitives';
 
 interface PromoChapter {
+  num: string;
   label: string;
   time: number;
   end: number;
 }
 
 const chapters: PromoChapter[] = [
-  { label: 'Intro', time: 0, end: 5 },
-  { label: 'Solutions', time: 5, end: 10 },
-  { label: 'Our Services', time: 10, end: 17 },
-  { label: 'Why Choose Us', time: 17, end: 22 },
-  { label: 'Get in Touch', time: 22, end: 31 }
+  { num: '01', label: 'Intro', time: 0, end: 5 },
+  { num: '02', label: 'Solutions', time: 5, end: 10 },
+  { num: '03', label: 'Services', time: 10, end: 16 },
+  { num: '04', label: 'Why Us', time: 16, end: 22 },
+  { num: '05', label: 'Contact', time: 22, end: 30 }
 ];
 
 interface PromoVideoShowcaseProps {
@@ -44,9 +44,8 @@ export function PromoVideoShowcase({
   const [isMuted, setIsMuted] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(30);
-  const [hasEnabledSound, setHasEnabledSound] = useState(false);
 
-  // Auto-play muted preview when scrolled into viewport; pause when out of view
+  // Auto-play muted preview when scrolled into viewport; pause when scrolled away
   useEffect(() => {
     const node = containerRef.current;
     const video = videoRef.current;
@@ -57,9 +56,7 @@ export function PromoVideoShowcase({
         const entry = entries[0];
         if (!entry) return;
         if (entry.isIntersecting) {
-          video.play().catch(() => {
-            // Ignore autoplay restriction errors
-          });
+          video.play().catch(() => {});
         } else if (!video.paused) {
           video.pause();
         }
@@ -71,7 +68,7 @@ export function PromoVideoShowcase({
     return () => observer.disconnect();
   }, []);
 
-  // Respond to "Watch Showreel" click from Hero section
+  // Respond to "Watch Showreel" button click from Hero section
   useEffect(() => {
     if (playWithSoundSignal <= 0) return;
     const video = videoRef.current;
@@ -80,9 +77,7 @@ export function PromoVideoShowcase({
     video.currentTime = 0;
     video.muted = false;
     setIsMuted(false);
-    setHasEnabledSound(true);
     video.play().catch(() => {
-      // Fallback to muted play if browser blocks audio
       video.muted = true;
       setIsMuted(true);
       video.play().catch(() => {});
@@ -105,36 +100,34 @@ export function PromoVideoShowcase({
     const nextMuted = !video.muted;
     video.muted = nextMuted;
     setIsMuted(nextMuted);
-    if (!nextMuted) {
-      setHasEnabledSound(true);
+    if (!nextMuted && video.paused) {
+      video.play().catch(() => {});
     }
-  };
-
-  const handlePlayWithVoiceover = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.currentTime = 0;
-    video.muted = false;
-    setIsMuted(false);
-    setHasEnabledSound(true);
-    video.play().catch(() => {});
   };
 
   const handleReplay = () => {
     const video = videoRef.current;
     if (!video) return;
     video.currentTime = 0;
+    setCurrentTime(0);
     video.play().catch(() => {});
   };
 
-  const handleSeek = (e: MouseEvent<HTMLDivElement>) => {
+  const handleSegmentSeek = (
+    e: MouseEvent<HTMLButtonElement>,
+    segStart: number,
+    segEnd: number
+  ) => {
     const video = videoRef.current;
     if (!video) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const ratio = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
-    const nextTime = ratio * (video.duration || duration);
+    const nextTime = segStart + ratio * (segEnd - segStart);
     video.currentTime = nextTime;
     setCurrentTime(nextTime);
+    if (video.paused) {
+      video.play().catch(() => {});
+    }
   };
 
   const jumpToChapter = (time: number) => {
@@ -160,8 +153,14 @@ export function PromoVideoShowcase({
     return `${mins}:${rem < 10 ? '0' : ''}${rem}`;
   };
 
-  const progressPercent =
-    duration > 0 ? Math.min((currentTime / duration) * 100, 100) : 0;
+  const activeChapter =
+    chapters.find(
+      (ch, idx) =>
+        currentTime >= ch.time &&
+        (currentTime < ch.end || idx === chapters.length - 1)
+    ) ?? chapters[0];
+
+  const safeDuration = Math.max(duration, 30);
 
   return (
     <section
@@ -169,10 +168,10 @@ export function PromoVideoShowcase({
       ref={containerRef}
       className="py-24 relative z-10 overflow-hidden bg-navy-900/40 border-y border-gray-800/70"
     >
-      {/* Ambient Cinema Backlight Glow */}
+      {/* Ambient Studio Backlight */}
       <div className="pointer-events-none absolute inset-0 z-0">
-        <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[480px] h-[320px] bg-cyan-500/15 rounded-full blur-[140px]" />
-        <div className="absolute top-1/2 right-1/3 -translate-y-1/2 w-[480px] h-[320px] bg-green-500/15 rounded-full blur-[140px]" />
+        <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[480px] h-[320px] bg-cyan-500/12 rounded-full blur-[140px]" />
+        <div className="absolute top-1/2 right-1/3 -translate-y-1/2 w-[480px] h-[320px] bg-green-500/12 rounded-full blur-[140px]" />
       </div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -187,41 +186,42 @@ export function PromoVideoShowcase({
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-green-400 mx-auto rounded-full" />
           <p className="text-gray-400 mt-5 max-w-2xl mx-auto">
-            Discover how we craft modern, fast, and reliable digital products in
-            30 seconds.
+            Discover how we engineer modern, fast, and reliable digital
+            solutions in 30 seconds.
           </p>
         </Reveal>
 
-        {/* Glassmorphic Studio Cinema Frame */}
+        {/* Executive Studio Player Frame */}
         <Reveal direction="scale" delay={100}>
-          <div className="relative rounded-3xl p-[1.5px] bg-gradient-to-tr from-cyan-500/50 via-gray-700/40 to-green-400/50 shadow-[0_25px_70px_rgba(0,0,0,0.65)]">
-            <div className="rounded-3xl bg-navy-900/95 backdrop-blur-xl overflow-hidden">
-              {/* Top Window Studio Header */}
-              <div className="flex items-center justify-between px-5 py-3.5 border-b border-gray-800/90 bg-navy-800/60">
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-red-500/80" />
-                  <span className="w-3 h-3 rounded-full bg-amber-400/80" />
-                  <span className="w-3 h-3 rounded-full bg-green-400/80" />
-                  <span className="ml-2 text-xs font-semibold text-gray-400 hidden sm:inline">
-                    codecraft-official-promo.mp4
+          <div className="rounded-2xl sm:rounded-3xl p-px bg-gradient-to-b from-cyan-400/40 via-gray-700/40 to-gray-800/70 shadow-[0_30px_80px_rgba(0,0,0,0.7)]">
+            <div className="rounded-2xl sm:rounded-3xl bg-[#070d1a]/95 backdrop-blur-xl overflow-hidden">
+              {/* Top Minimal Studio Chrome */}
+              <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-gray-800/80 bg-navy-900/70">
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-gray-700" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-gray-700" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-gray-700" />
+                  </div>
+                  <span className="h-3.5 w-px bg-gray-800 hidden sm:inline-block" />
+                  <span className="text-xs font-medium text-gray-400 tracking-wide hidden sm:inline">
+                    CodeCraft Solutions — Official Overview
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">
+                <div className="flex items-center gap-2.5">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-navy-800/90 border border-gray-700/80 text-[11px] font-semibold text-gray-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+                    {activeChapter.num} · {activeChapter.label}
+                  </span>
+                  <span className="px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/25 text-[10px] font-bold tracking-wider text-cyan-300 uppercase">
                     1080p HD
                   </span>
-                  {!isMuted && isPlaying && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-green-500/15 text-green-400 border border-green-500/30">
-                      <Volume2 className="w-3 h-3 animate-pulse" />
-                      Audio On
-                    </span>
-                  )}
                 </div>
               </div>
 
-              {/* 16:9 Video Viewport */}
-              <div className="relative aspect-video w-full bg-navy-900 group">
+              {/* 100% Unobstructed 16:9 Cinema Canvas (Nothing covers video cards or QR codes) */}
+              <div className="relative aspect-video w-full bg-[#050a14]">
                 <video
                   ref={videoRef}
                   src="/codecraft_promo_final.mp4"
@@ -240,146 +240,171 @@ export function PromoVideoShowcase({
                   onTimeUpdate={(e) =>
                     setCurrentTime(e.currentTarget.currentTime)
                   }
-                  className="w-full h-full object-cover cursor-pointer"
+                  className="w-full h-full object-contain cursor-pointer"
                 />
 
-                {/* Floating "Play with Voiceover" Prompt when muted */}
-                {isMuted && !hasEnabledSound && (
-                  <button
-                    type="button"
-                    onClick={handlePlayWithVoiceover}
-                    className="shimmer-btn absolute bottom-16 right-4 sm:bottom-20 sm:right-6 z-20 inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm text-navy-900 bg-gradient-to-r from-cyan-400 to-green-400 shadow-[0_0_25px_rgba(34,211,238,0.55)] hover:scale-105 transition-transform cursor-pointer"
-                  >
-                    <Volume2 className="w-4 h-4" />
-                    Play with Sound (0:30)
-                  </button>
-                )}
-
-                {/* Center Big Play Overlay when paused */}
+                {/* Minimal Center Play Button ONLY when paused */}
                 {!isPlaying && (
                   <button
                     type="button"
                     onClick={togglePlay}
-                    aria-label="Play promo video"
-                    className="absolute inset-0 z-10 flex items-center justify-center bg-navy-900/40 backdrop-blur-[2px] cursor-pointer group/play"
+                    aria-label="Play showreel"
+                    className="absolute inset-0 z-10 flex items-center justify-center bg-navy-900/35 backdrop-blur-[1px] cursor-pointer group"
                   >
-                    <div className="relative w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-gradient-to-r from-cyan-400 to-green-400 text-navy-900 flex items-center justify-center shadow-[0_0_35px_rgba(34,211,238,0.6)] group-hover/play:scale-110 transition-transform">
-                      <span className="absolute inset-0 rounded-full border-2 border-cyan-300 animate-pulse-ring" />
-                      <Play className="w-8 h-8 fill-current ml-1" />
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-navy-900/85 border border-cyan-400/60 text-cyan-300 flex items-center justify-center shadow-[0_0_40px_rgba(34,211,238,0.4)] group-hover:scale-105 group-hover:bg-cyan-400 group-hover:text-navy-900 transition-all duration-300">
+                      <Play className="w-7 h-7 fill-current ml-1" />
                     </div>
                   </button>
                 )}
+              </div>
 
-                {/* Custom Glassmorphic Bottom Control Bar */}
-                <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-navy-900/95 via-navy-900/70 to-transparent px-4 sm:px-6 pt-8 pb-3.5">
-                  {/* Scrubbable Neon Progress Bar */}
-                  <div
-                    onClick={handleSeek}
-                    role="slider"
-                    aria-label="Video timeline"
-                    aria-valuemin={0}
-                    aria-valuemax={Math.round(duration)}
-                    aria-valuenow={Math.round(currentTime)}
-                    tabIndex={0}
-                    className="w-full h-1.5 hover:h-2.5 bg-gray-700/80 rounded-full cursor-pointer mb-3 transition-all relative overflow-hidden"
-                  >
-                    <div
-                      className="h-full bg-gradient-to-r from-cyan-400 to-green-400 rounded-full shadow-[0_0_10px_rgba(34,211,238,0.8)]"
-                      style={{ width: `${progressPercent}%` }}
-                    />
-                  </div>
+              {/* Dedicated Precision Control & Chapter Dock (Below Video — Zero Video Overlap) */}
+              <div className="px-4 sm:px-6 pt-4 pb-4 bg-navy-900/90 border-t border-gray-800/90 space-y-3.5">
+                {/* Segmented Chapter Scrubber Timeline */}
+                <div
+                  className="flex items-center gap-1.5 w-full"
+                  role="group"
+                  aria-label="Showreel chapters timeline"
+                >
+                  {chapters.map((ch, idx) => {
+                    const segEnd =
+                      idx === chapters.length - 1 ? safeDuration : ch.end;
+                    const segSpan = Math.max(segEnd - ch.time, 1);
+                    const widthPct = (segSpan / safeDuration) * 100;
 
-                  <div className="flex items-center justify-between gap-3 text-xs sm:text-sm">
-                    <div className="flex items-center gap-2.5 sm:gap-3.5">
+                    let fillPct = 0;
+                    if (currentTime >= segEnd) {
+                      fillPct = 100;
+                    } else if (currentTime > ch.time) {
+                      fillPct = ((currentTime - ch.time) / segSpan) * 100;
+                    }
+
+                    const isCurrent = activeChapter.num === ch.num;
+
+                    return (
                       <button
+                        key={ch.num}
                         type="button"
-                        onClick={togglePlay}
-                        aria-label={isPlaying ? 'Pause' : 'Play'}
-                        className="p-1.5 rounded-lg bg-navy-800/80 border border-gray-700 text-white hover:text-cyan-400 hover:border-cyan-400/50 transition-colors cursor-pointer"
+                        onClick={(e) => handleSegmentSeek(e, ch.time, segEnd)}
+                        title={`${formatTime(ch.time)} · ${ch.label}`}
+                        style={{ width: `${widthPct}%` }}
+                        className="group/seg py-1.5 focus:outline-none cursor-pointer text-left"
                       >
-                        {isPlaying ? (
-                          <Pause className="w-4 h-4" />
-                        ) : (
-                          <Play className="w-4 h-4" />
-                        )}
+                        <div className="h-1.5 group-hover/seg:h-2 bg-gray-800 rounded-full overflow-hidden transition-all">
+                          <div
+                            className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-[width] duration-100"
+                            style={{ width: `${fillPct}%` }}
+                          />
+                        </div>
+                        <div
+                          className={`mt-1.5 text-[11px] font-medium truncate transition-colors hidden sm:block ${
+                            isCurrent
+                              ? 'text-cyan-300 font-semibold'
+                              : 'text-gray-500 group-hover/seg:text-gray-300'
+                          }`}
+                        >
+                          <span className="opacity-60 mr-1">{ch.num}</span>
+                          {ch.label}
+                        </div>
                       </button>
+                    );
+                  })}
+                </div>
 
-                      <button
-                        type="button"
-                        onClick={toggleMute}
-                        aria-label={isMuted ? 'Unmute' : 'Mute'}
-                        className={`px-2.5 py-1.5 rounded-lg border transition-colors cursor-pointer inline-flex items-center gap-1.5 font-semibold text-xs ${
-                          isMuted
-                            ? 'bg-navy-800/80 border-gray-700 text-gray-300 hover:text-cyan-400 hover:border-cyan-400/50'
-                            : 'bg-cyan-500/15 border-cyan-400/50 text-cyan-300'
-                        }`}
-                      >
-                        {isMuted ? (
-                          <>
-                            <VolumeX className="w-4 h-4" />
-                            <span className="hidden sm:inline">Muted</span>
-                          </>
-                        ) : (
-                          <>
-                            <Volume2 className="w-4 h-4 text-green-400" />
-                            <span className="hidden sm:inline">Sound On</span>
-                          </>
-                        )}
-                      </button>
+                {/* Transport Controls Row */}
+                <div className="flex items-center justify-between gap-3 pt-1 border-t border-gray-800/60">
+                  {/* Left: Play/Pause, Replay, Timecode */}
+                  <div className="flex items-center gap-2 sm:gap-2.5">
+                    <button
+                      type="button"
+                      onClick={togglePlay}
+                      aria-label={isPlaying ? 'Pause' : 'Play'}
+                      className="w-9 h-9 rounded-xl bg-navy-800 border border-gray-700/80 text-white hover:text-cyan-300 hover:border-cyan-400/50 flex items-center justify-center transition-all cursor-pointer"
+                    >
+                      {isPlaying ? (
+                        <Pause className="w-4 h-4" />
+                      ) : (
+                        <Play className="w-4 h-4 ml-0.5" />
+                      )}
+                    </button>
 
-                      <button
-                        type="button"
-                        onClick={handleReplay}
-                        aria-label="Replay from start"
-                        title="Replay"
-                        className="p-1.5 rounded-lg bg-navy-800/80 border border-gray-700 text-gray-300 hover:text-cyan-400 hover:border-cyan-400/50 transition-colors cursor-pointer"
-                      >
-                        <RotateCcw className="w-4 h-4" />
-                      </button>
+                    <button
+                      type="button"
+                      onClick={handleReplay}
+                      aria-label="Restart video"
+                      title="Restart from 0:00"
+                      className="w-9 h-9 rounded-xl bg-navy-800 border border-gray-700/80 text-gray-300 hover:text-cyan-300 hover:border-cyan-400/50 flex items-center justify-center transition-all cursor-pointer"
+                    >
+                      <RotateCcw className="w-4 h-4" />
+                    </button>
 
-                      <span className="text-xs font-mono text-gray-300 tabular-nums">
-                        {formatTime(currentTime)} / {formatTime(duration)}
+                    <div className="px-3 py-1.5 rounded-xl bg-navy-800/60 border border-gray-800 text-xs font-mono text-gray-300 tabular-nums">
+                      <span className="text-white font-semibold">
+                        {formatTime(currentTime)}
+                      </span>
+                      <span className="text-gray-500 mx-1">/</span>
+                      <span className="text-gray-400">
+                        {formatTime(safeDuration)}
                       </span>
                     </div>
+                  </div>
+
+                  {/* Mobile Quick Chapter Stepper */}
+                  <div className="flex sm:hidden items-center gap-1 overflow-x-auto">
+                    {chapters.map((ch) => {
+                      const isCurrent = activeChapter.num === ch.num;
+                      return (
+                        <button
+                          key={ch.num}
+                          type="button"
+                          onClick={() => jumpToChapter(ch.time)}
+                          className={`px-2 py-1 rounded-md text-[10px] font-bold transition-colors ${
+                            isCurrent
+                              ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/40'
+                              : 'text-gray-500'
+                          }`}
+                        >
+                          {ch.num}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Right: Voiceover Audio Toggle + Fullscreen */}
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={toggleMute}
+                      aria-label={isMuted ? 'Enable audio' : 'Mute audio'}
+                      className={`h-9 px-3.5 rounded-xl text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-2 ${
+                        isMuted
+                          ? 'bg-gradient-to-r from-cyan-400 to-emerald-400 text-navy-900 shadow-[0_0_18px_rgba(34,211,238,0.3)] hover:opacity-95'
+                          : 'bg-cyan-500/15 border border-cyan-400/50 text-cyan-300 hover:bg-cyan-500/25'
+                      }`}
+                    >
+                      {isMuted ? (
+                        <>
+                          <VolumeX className="w-4 h-4" />
+                          <span>Unmute Audio</span>
+                        </>
+                      ) : (
+                        <>
+                          <Volume2 className="w-4 h-4 text-green-400" />
+                          <span>Audio On</span>
+                        </>
+                      )}
+                    </button>
 
                     <button
                       type="button"
                       onClick={handleFullscreen}
                       aria-label="Fullscreen"
                       title="Fullscreen"
-                      className="p-1.5 rounded-lg bg-navy-800/80 border border-gray-700 text-gray-300 hover:text-cyan-400 hover:border-cyan-400/50 transition-colors cursor-pointer"
+                      className="w-9 h-9 rounded-xl bg-navy-800 border border-gray-700/80 text-gray-300 hover:text-cyan-300 hover:border-cyan-400/50 flex items-center justify-center transition-all cursor-pointer"
                     >
                       <Maximize2 className="w-4 h-4" />
                     </button>
                   </div>
-                </div>
-              </div>
-
-              {/* Interactive Chapter Jump Bar */}
-              <div className="px-4 sm:px-6 py-3.5 bg-navy-800/50 border-t border-gray-800/90 flex items-center justify-between gap-2 flex-wrap">
-                <span className="text-[11px] uppercase tracking-wider font-bold text-gray-400 inline-flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-                  Chapters:
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {chapters.map((ch) => {
-                    const isCurrent =
-                      currentTime >= ch.time && currentTime < ch.end;
-                    return (
-                      <button
-                        key={ch.label}
-                        type="button"
-                        onClick={() => jumpToChapter(ch.time)}
-                        className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                          isCurrent
-                            ? 'bg-gradient-to-r from-cyan-400 to-green-400 text-navy-900 font-bold shadow-[0_0_12px_rgba(34,211,238,0.4)]'
-                            : 'bg-navy-900/80 text-gray-300 border border-gray-700/80 hover:border-cyan-400/50 hover:text-white'
-                        }`}
-                      >
-                        {formatTime(ch.time)} · {ch.label}
-                      </button>
-                    );
-                  })}
                 </div>
               </div>
             </div>

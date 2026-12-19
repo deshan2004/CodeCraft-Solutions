@@ -171,8 +171,11 @@
     animation-play-state: paused;
   }
 
-  .shimmer-btn {
+  :where(.shimmer-btn) {
     position: relative;
+  }
+
+  .shimmer-btn {
     overflow: hidden;
   }
 
