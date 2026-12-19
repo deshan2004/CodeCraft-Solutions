@@ -1,4 +1,6 @@
 import {
+  lazy,
+  Suspense,
   useEffect,
   useState,
   type ChangeEvent,
@@ -45,11 +47,6 @@ import {
   SpotlightCard,
   TechMarquee
 } from './components/MotionPrimitives';
-import { PromoVideoShowcase } from './components/PromoVideoShowcase';
-import { ProcessTimeline } from './components/ProcessTimeline';
-import { ProjectCaseStudyModal } from './components/ProjectCaseStudyModal';
-import { ProjectEstimator } from './components/ProjectEstimator';
-import { QuickAssistant } from './components/QuickAssistant';
 import { SeamlessBackgroundVideo } from './components/SeamlessBackgroundVideo';
 import {
   CONTACT_EMAIL,
@@ -60,6 +57,33 @@ import {
   type Language,
   type ProjectItem
 } from './data/siteContent';
+
+// Lazy-load below-the-fold interactive sections & modals for faster initial page load
+const PromoVideoShowcase = lazy(() =>
+  import('./components/PromoVideoShowcase').then((m) => ({
+    default: m.PromoVideoShowcase
+  }))
+);
+const ProcessTimeline = lazy(() =>
+  import('./components/ProcessTimeline').then((m) => ({
+    default: m.ProcessTimeline
+  }))
+);
+const ProjectEstimator = lazy(() =>
+  import('./components/ProjectEstimator').then((m) => ({
+    default: m.ProjectEstimator
+  }))
+);
+const ProjectCaseStudyModal = lazy(() =>
+  import('./components/ProjectCaseStudyModal').then((m) => ({
+    default: m.ProjectCaseStudyModal
+  }))
+);
+const QuickAssistant = lazy(() =>
+  import('./components/QuickAssistant').then((m) => ({
+    default: m.QuickAssistant
+  }))
+);
 
 const techCategories = [
   {
@@ -438,14 +462,14 @@ function App() {
             {/* Interactive Animated CodeCraft Brand Lockup */}
             <a
               href="#"
-              className="flex items-center space-x-3 group focus:outline-none shrink-0"
+              className="flex items-center space-x-2.5 sm:space-x-3 group focus:outline-none min-w-0"
             >
               <CodeCraftIcon
-                size={42}
-                className="transition-transform duration-300 group-hover:scale-110"
+                size={38}
+                className="transition-transform duration-300 group-hover:scale-110 shrink-0 sm:scale-110"
               />
-              <div className="flex flex-col">
-                <span className="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-none">
+              <div className="flex flex-col min-w-0">
+                <span className="text-base sm:text-xl font-extrabold tracking-tight text-white leading-none truncate">
                   CodeCraft{' '}
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-green-400">
                     Solutions
@@ -532,14 +556,14 @@ function App() {
 
         {/* Mobile Menu Dropdown */}
         {isMobileMenuOpen && (
-          <div className="xl:hidden bg-navy-900/98 backdrop-blur-2xl border-b border-cyan-500/20 shadow-2xl">
-            <div className="px-4 pt-3 pb-6 space-y-1.5 flex flex-col">
+          <div className="xl:hidden bg-navy-900/98 backdrop-blur-2xl border-b border-cyan-500/20 shadow-2xl max-h-[calc(100dvh-4.5rem)] overflow-y-auto">
+            <div className="px-4 pt-3 pb-6 space-y-1 flex flex-col">
               {navLinks.map((item) => (
                 <a
                   key={item.id}
                   href={item.href}
                   onClick={toggleMenu}
-                  className="text-gray-200 hover:text-cyan-400 hover:bg-gray-800/60 transition-all rounded-xl px-4 py-3 text-base font-medium"
+                  className="text-gray-200 hover:text-cyan-400 hover:bg-gray-800/60 transition-all rounded-xl px-4 py-2.5 text-base font-medium"
                 >
                   {item.label}
                 </a>
@@ -557,7 +581,7 @@ function App() {
       </nav>
 
       {/* 1. Modern Interactive Hero Section */}
-      <section className="relative z-10 pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden cyber-grid">
+      <section className="relative z-10 pt-26 pb-14 sm:pt-32 sm:pb-20 lg:pt-40 lg:pb-28 overflow-hidden cyber-grid">
         {/* Ambient Neon Orbs & Floating Glowing Particles */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           <div className="absolute top-20 left-1/6 w-96 h-96 bg-cyan-500/20 rounded-full blur-[130px]" />
@@ -584,15 +608,15 @@ function App() {
               direction="left"
               className="lg:col-span-7 text-center lg:text-left"
             >
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-navy-800/90 border border-cyan-500/30 text-cyan-300 text-xs sm:text-sm font-medium mb-7 shadow-[0_0_20px_rgba(34,211,238,0.12)]">
-                <span className="relative flex h-2 w-2">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800/90 border border-cyan-500/30 text-cyan-300 text-xs sm:text-sm font-medium mb-5 sm:mb-7 shadow-[0_0_20px_rgba(34,211,238,0.12)] max-w-full">
+                <span className="relative flex h-2 w-2 shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-green-400" />
                 </span>
-                {t.hero.badge}
+                <span className="truncate">{t.hero.badge}</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.16] mb-5">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.18] mb-4 sm:mb-5">
                 {t.hero.titlePre}{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-cyan-200 to-cyan-400 animate-gradient-text">
                   {t.hero.titleHighlight1}
@@ -605,20 +629,20 @@ function App() {
               </h1>
 
               {/* Animated Rotating Specialty Sub-line */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-navy-800/70 border border-gray-800 text-sm text-gray-300 mb-5">
-                <Sparkles className="w-4 h-4 text-green-400 shrink-0" />
+              <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-lg bg-navy-800/70 border border-gray-800 text-xs sm:text-sm text-gray-300 mb-4 sm:mb-5">
+                <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-green-400 shrink-0" />
                 <span>{t.hero.craftingLabel}</span>
                 <RotatingSpecialtyText />
               </div>
 
-              <p className="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto lg:mx-0 mb-9 leading-relaxed">
+              <p className="text-base sm:text-xl text-gray-400 max-w-2xl mx-auto lg:mx-0 mb-7 sm:mb-9 leading-relaxed">
                 {t.hero.subtitle}
               </p>
 
-              <div className="flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start gap-3.5">
+              <div className="flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start gap-3 sm:gap-3.5">
                 <a
                   href="#estimator"
-                  className="shimmer-btn px-7 py-4 rounded-xl font-bold text-navy-900 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:opacity-95 transition-all duration-300 shadow-[0_0_24px_rgba(34,211,238,0.4)] hover:shadow-[0_0_34px_rgba(34,211,238,0.65)] flex items-center justify-center group"
+                  className="shimmer-btn w-full sm:w-auto px-7 py-3.5 sm:py-4 rounded-xl font-bold text-navy-900 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:opacity-95 transition-all duration-300 shadow-[0_0_24px_rgba(34,211,238,0.4)] hover:shadow-[0_0_34px_rgba(34,211,238,0.65)] flex items-center justify-center group"
                 >
                   {t.hero.ctaPrimary}
                   <ChevronRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -626,9 +650,9 @@ function App() {
                 <a
                   href="#showreel"
                   onClick={() => setPlayWithSoundSignal((s) => s + 1)}
-                  className="px-6 py-4 rounded-xl font-bold text-white border border-cyan-500/45 hover:border-cyan-400 hover:bg-cyan-500/10 transition-all duration-300 glass-panel flex items-center justify-center gap-2.5 group"
+                  className="w-full sm:w-auto px-6 py-3.5 sm:py-4 rounded-xl font-bold text-white border border-cyan-500/45 hover:border-cyan-400 hover:bg-cyan-500/10 transition-all duration-300 glass-panel flex items-center justify-center gap-2.5 group"
                 >
-                  <span className="w-7 h-7 rounded-full bg-gradient-to-r from-cyan-400 to-green-400 text-navy-900 flex items-center justify-center shadow-[0_0_12px_rgba(34,211,238,0.5)] group-hover:scale-110 transition-transform">
+                  <span className="w-7 h-7 rounded-full bg-gradient-to-r from-cyan-400 to-green-400 text-navy-900 flex items-center justify-center shadow-[0_0_12px_rgba(34,211,238,0.5)] group-hover:scale-110 transition-transform shrink-0">
                     <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
                   </span>
                   {t.hero.ctaShowreel}
@@ -637,7 +661,7 @@ function App() {
                   href="https://deshansiriwardhana.me/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-4 rounded-xl font-bold text-gray-200 border border-gray-700 hover:border-cyan-400 hover:text-cyan-400 transition-all duration-300 glass-panel flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto px-6 py-3.5 sm:py-4 rounded-xl font-bold text-gray-200 border border-gray-700 hover:border-cyan-400 hover:text-cyan-400 transition-all duration-300 glass-panel flex items-center justify-center gap-2"
                 >
                   {t.hero.ctaPortfolio}
                   <ExternalLink className="w-4 h-4" />
@@ -730,10 +754,12 @@ function App() {
       </section>
 
       {/* 2.5 Official 30s Brand Showreel Cinema Section */}
-      <PromoVideoShowcase playWithSoundSignal={playWithSoundSignal} />
+      <Suspense fallback={null}>
+        <PromoVideoShowcase playWithSoundSignal={playWithSoundSignal} />
+      </Suspense>
 
       {/* 3. Services Section with Interactive Spotlight Cards */}
-      <section id="services" className="py-24 relative z-10">
+      <section id="services" className="py-16 sm:py-24 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="text-center mb-16">
             <span className="text-xs font-bold uppercase tracking-widest text-green-400">
@@ -813,10 +839,12 @@ function App() {
       </section>
 
       {/* 3.25 Animated 4-Step "How We Work" Process Timeline */}
-      <ProcessTimeline lang={lang} />
+      <Suspense fallback={null}>
+        <ProcessTimeline lang={lang} />
+      </Suspense>
 
       {/* 3.5 Interactive Tech Stack */}
-      <section id="tech" className="py-24 relative z-10 bg-navy-800/20">
+      <section id="tech" className="py-16 sm:py-24 relative z-10 bg-navy-800/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="text-center mb-12">
             <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">
@@ -832,15 +860,15 @@ function App() {
             </p>
           </Reveal>
 
-          {/* Interactive Category Filter Pills */}
+          {/* Interactive Category Filter Pills (Swipeable ribbon on mobile) */}
           <Reveal
             delay={80}
-            className="flex flex-wrap justify-center gap-2.5 mb-12"
+            className="flex overflow-x-auto no-scrollbar sm:flex-wrap justify-start sm:justify-center gap-2 sm:gap-2.5 mb-10 sm:mb-12 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0"
           >
             <button
               type="button"
               onClick={() => setActiveTechTab('all')}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+              className={`shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                 activeTechTab === 'all'
                   ? 'bg-gradient-to-r from-cyan-400 to-green-400 text-navy-900 shadow-[0_0_15px_rgba(34,211,238,0.35)]'
                   : 'glass-panel text-gray-300 hover:text-white hover:border-cyan-500/40'
@@ -856,7 +884,7 @@ function App() {
                   key={cat.id}
                   type="button"
                   onClick={() => setActiveTechTab(cat.id)}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                  className={`shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
                     active
                       ? 'bg-gradient-to-r from-cyan-400 to-green-400 text-navy-900 shadow-[0_0_15px_rgba(34,211,238,0.35)]'
                       : 'glass-panel text-gray-300 hover:text-white hover:border-cyan-500/40'
@@ -936,26 +964,26 @@ function App() {
       </section>
 
       {/* 4. Featured & Latest Projects with Interactive Case Study Modal */}
-      <section id="projects" className="py-24 relative z-10 bg-navy-800/25">
+      <section id="projects" className="py-16 sm:py-24 relative z-10 bg-navy-800/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="text-center mb-10">
+          <Reveal className="text-center mb-8 sm:mb-10">
             <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">
               {t.projects.eyebrow}
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold mt-2 mb-4 text-white">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mt-2 mb-4 text-white">
               {t.projects.titlePre}{' '}
               <span className="text-cyan-400">{t.projects.titleHighlight}</span>
             </h2>
             <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-green-400 mx-auto rounded-full" />
-            <p className="text-gray-400 mt-5 max-w-2xl mx-auto">
+            <p className="text-gray-400 text-sm sm:text-base mt-4 sm:mt-5 max-w-2xl mx-auto">
               {t.projects.subtitle}
             </p>
           </Reveal>
 
-          {/* Interactive Filter Tabs */}
+          {/* Interactive Filter Tabs (Swipeable ribbon on mobile) */}
           <Reveal
             delay={80}
-            className="flex justify-center gap-2.5 mb-12 flex-wrap"
+            className="flex overflow-x-auto no-scrollbar sm:flex-wrap justify-start sm:justify-center gap-2 sm:gap-2.5 mb-10 sm:mb-12 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0"
           >
             {[
               { id: 'all', label: `All (${projectsData.length})` },
@@ -986,9 +1014,9 @@ function App() {
                     setProjectFilter(tab.id as ProjectFilterType);
                     setShowAllProjects(false);
                   }}
-                  className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                  className={`shrink-0 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
                     active
-                      ? 'bg-gradient-to-r from-cyan-400 to-emerald-400 text-navy-900 shadow-[0_0_18px_rgba(34,211,238,0.4)] scale-105'
+                      ? 'bg-gradient-to-r from-cyan-400 to-emerald-400 text-navy-900 shadow-[0_0_18px_rgba(34,211,238,0.4)]'
                       : 'glass-panel text-gray-300 hover:border-cyan-400/50 hover:text-white'
                   }`}
                 >
@@ -1026,6 +1054,7 @@ function App() {
                         src={project.image}
                         alt={project.name}
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-85 group-hover:opacity-100"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/35 to-transparent" />
@@ -1175,10 +1204,12 @@ function App() {
       </section>
 
       {/* 4.25 Interactive Project Scope & Custom Quote Estimator */}
-      <ProjectEstimator lang={lang} onPrefillContact={handlePrefillContact} />
+      <Suspense fallback={null}>
+        <ProjectEstimator lang={lang} onPrefillContact={handlePrefillContact} />
+      </Suspense>
 
       {/* 4.5 Service Packages (Tailored Quotes + Direct WhatsApp Connect) */}
-      <section id="packages" className="py-24 relative z-10 bg-navy-900/35">
+      <section id="packages" className="py-16 sm:py-24 relative z-10 bg-navy-900/35">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="text-center mb-16">
             <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">
@@ -1556,7 +1587,7 @@ function App() {
       {/* 5. Footer & Contact */}
       <section
         id="contact"
-        className="pt-24 pb-12 relative z-10 overflow-hidden bg-navy-900/45 border-t border-gray-800/80"
+        className="pt-16 sm:pt-24 pb-24 sm:pb-14 relative z-10 overflow-hidden bg-navy-900/45 border-t border-gray-800/80"
       >
         <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
           <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-cyan-500/20 rounded-full blur-[150px]" />
@@ -1632,13 +1663,13 @@ function App() {
                   <div className="w-12 h-12 bg-gray-800/90 rounded-xl flex items-center justify-center mr-4 border border-gray-700 group-hover:border-cyan-400/50 transition-colors">
                     <Mail className="w-6 h-6 text-cyan-400" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <h4 className="text-xs text-gray-400 uppercase tracking-wider font-semibold">
                       Email Us
                     </h4>
                     <a
-                      href="mailto:codecraftsolutionslk@gmail.com"
-                      className="text-lg text-white hover:text-cyan-400 transition-colors"
+                      href={`mailto:${CONTACT_EMAIL}`}
+                      className="text-base sm:text-lg text-white hover:text-cyan-400 transition-colors break-all sm:break-normal"
                     >
                       {CONTACT_EMAIL}
                     </a>
@@ -1751,8 +1782,8 @@ function App() {
 
             {/* Contact Form */}
             <Reveal direction="right" delay={120}>
-              <div className="glass-panel p-8 md:p-10 rounded-2xl border border-gray-700/80">
-                <form className="space-y-6" onSubmit={handleSubmit}>
+              <div className="glass-panel p-5 sm:p-8 md:p-10 rounded-2xl border border-gray-700/80">
+                <form className="space-y-5 sm:space-y-6" onSubmit={handleSubmit}>
                   <div>
                     <label
                       htmlFor="name"
@@ -1766,7 +1797,7 @@ function App() {
                       value={formData.name}
                       onChange={handleInputChange}
                       required
-                      className="w-full bg-navy-900 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all"
+                      className="w-full bg-navy-900 border border-gray-700 rounded-xl px-4 py-3 text-base text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all"
                       placeholder="Kasun Perera"
                     />
                   </div>
@@ -1783,7 +1814,7 @@ function App() {
                       value={formData.email}
                       onChange={handleInputChange}
                       required
-                      className="w-full bg-navy-900 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all"
+                      className="w-full bg-navy-900 border border-gray-700 rounded-xl px-4 py-3 text-base text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all"
                       placeholder="kasun@example.com"
                     />
                   </div>
@@ -1798,7 +1829,7 @@ function App() {
                       id="service"
                       value={formData.service}
                       onChange={handleInputChange}
-                      className="w-full bg-navy-900 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all appearance-none"
+                      className="w-full bg-navy-900 border border-gray-700 rounded-xl px-4 py-3 text-base text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all appearance-none"
                     >
                       <option value="">Select a service</option>
                       <option value="Web Development">Web Development</option>
@@ -1820,7 +1851,7 @@ function App() {
                       onChange={handleInputChange}
                       required
                       rows={5}
-                      className="w-full bg-navy-900 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all resize-none"
+                      className="w-full bg-navy-900 border border-gray-700 rounded-xl px-4 py-3 text-base text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all resize-none"
                       placeholder="Tell us about your project..."
                     />
                   </div>
@@ -1872,13 +1903,19 @@ function App() {
       </section>
 
       {/* Interactive Project Case Study Modal */}
-      <ProjectCaseStudyModal
-        project={activeCaseStudy}
-        onClose={() => setActiveCaseStudy(null)}
-      />
+      {activeCaseStudy && (
+        <Suspense fallback={null}>
+          <ProjectCaseStudyModal
+            project={activeCaseStudy}
+            onClose={() => setActiveCaseStudy(null)}
+          />
+        </Suspense>
+      )}
 
       {/* CodeCraft Smart AI Assistant + Floating WhatsApp Quick-Connect Dock */}
-      <QuickAssistant />
+      <Suspense fallback={null}>
+        <QuickAssistant />
+      </Suspense>
     </div>
   );
 }

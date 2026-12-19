@@ -45,7 +45,7 @@ export function ProjectCaseStudyModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-navy-900/85 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-navy-900/85 backdrop-blur-md"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -53,13 +53,14 @@ export function ProjectCaseStudyModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl glass-panel border border-cyan-500/40 bg-navy-900/98 shadow-[0_25px_80px_rgba(0,0,0,0.85)]"
+        className="relative w-full max-w-2xl max-h-[92dvh] sm:max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl glass-panel border border-cyan-500/40 bg-navy-900/98 shadow-[0_25px_80px_rgba(0,0,0,0.85)] pb-[env(safe-area-inset-bottom)]"
       >
         {/* Hero Banner */}
-        <div className="relative h-52 sm:h-64 w-full overflow-hidden bg-gray-800">
+        <div className="relative h-44 sm:h-64 w-full overflow-hidden bg-gray-800">
           <img
             src={project.image}
             alt={project.name}
+            decoding="async"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/55 to-navy-900/20" />
@@ -87,10 +88,10 @@ export function ProjectCaseStudyModal({
             )}
           </div>
 
-          <div className="absolute bottom-4 left-6 right-6">
+          <div className="absolute bottom-3.5 left-4 right-4 sm:bottom-4 sm:left-6 sm:right-6">
             <h3
               id="case-study-title"
-              className="text-2xl sm:text-3xl font-extrabold text-white"
+              className="text-xl sm:text-3xl font-extrabold text-white leading-tight"
             >
               {project.name}
             </h3>
@@ -98,7 +99,7 @@ export function ProjectCaseStudyModal({
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 sm:p-8 space-y-6">
+        <div className="p-5 sm:p-8 space-y-5 sm:space-y-6">
           <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
             {project.description}
           </p>

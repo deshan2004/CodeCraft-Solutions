@@ -29,7 +29,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'Real-time fashion runway & pageant live audience voting platform with QR access, live leaderboards, and analytics.',
     image:
-      'https://images.unsplash.com/photo-1509631179647-0177331693ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1509631179647-0177331693ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://novera-voting-system.vercel.app',
     repoLink: 'https://github.com/deshan2004/novera-voting-system',
     isLive: true,
@@ -51,7 +51,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'Direct Farmer-to-Buyer B2B agricultural marketplace with bulk produce bidding, price negotiation, and escrow settlements.',
     image:
-      'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://keth-piyasa.vercel.app',
     repoLink: 'https://github.com/deshan2004/KethPiyasa',
     isLive: true,
@@ -73,7 +73,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'Modern interactive web platform, class showcase, and enrollment experience built for a premier dance academy.',
     image:
-      'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://groove-academy-wine.vercel.app',
     repoLink: 'https://github.com/deshan2004/RIGA-Dance-Academy',
     isLive: true,
@@ -95,7 +95,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'Real-time fuel availability and live station queue tracking mobile application for commuters across Sri Lanka.',
     image:
-      'https://images.unsplash.com/photo-1527018601619-a508a2be00cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1527018601619-a508a2be00cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://github.com/deshan2004/ShedLK',
     isNew: true,
     isMobileOrGame: true,
@@ -116,7 +116,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'Sri Lankan culinary ordering and delivery mobile app with spice customization, smart cart, and real-time order tracking.',
     image:
-      'https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://github.com/deshan2004/food-ordering-system',
     isNew: true,
     isMobileOrGame: true,
@@ -137,7 +137,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'Full-stack personal and business expense tracking platform with budget analytics and PostgreSQL persistence.',
     image:
-      'https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://github.com/deshan2004/fintrack-expense-tracker',
     isNew: true,
     tags: ['React', 'Node.js', 'Express', 'PostgreSQL'],
@@ -157,7 +157,7 @@ export const projectsData: ProjectItem[] = [
     description:
       '3D International Cricket game built in Unity 6 URP with realistic physics, 11v11 AI fielding, DRS reviews, and broadcast HUD.',
     image:
-      'https://images.unsplash.com/photo-1531415074968-036ba1b575da?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1531415074968-036ba1b575da?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://github.com/deshan2004/boundary-line-cricket-game',
     isNew: true,
     isMobileOrGame: true,
@@ -178,7 +178,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'Native Android wellness companion featuring a real-time BMI calculator, nutritional guidelines, and Material 3 UI.',
     image:
-      'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://github.com/deshan2004/Health-Wellness-App',
     isNew: true,
     isMobileOrGame: true,
@@ -199,7 +199,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'AI-powered retail inventory management system using OCR technology to eliminate expiry losses.',
     image:
-      'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://shelf-life-ai.vercel.app/dashboard',
     repoLink: 'https://github.com/deshan2004/ShelfLife-AI',
     isLive: true,
@@ -220,7 +220,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'Automated Software Quality Assurance Dashboard built with FastAPI, Next.js, and SonarQube.',
     image:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://code-pulse-jzq7.vercel.app/',
     repoLink: 'https://github.com/deshan2004/CodePulse',
     isLive: true,
@@ -241,7 +241,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'AI-driven accessibility platform for the hearing impaired with speech-to-sign translation.',
     image:
-      'https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://neth-sawan.vercel.app',
     repoLink: 'https://github.com/deshan2004/Neth-Sawan',
     isLive: true,
@@ -261,7 +261,7 @@ export const projectsData: ProjectItem[] = [
     category: 'Community Portal',
     description: 'School networking and community connection platform.',
     image:
-      'https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://kingswood-connect.vercel.app',
     repoLink: 'https://github.com/deshan2004/Kingswood-Connect',
     isLive: true,
@@ -281,7 +281,7 @@ export const projectsData: ProjectItem[] = [
     category: 'EdTech LMS',
     description: 'Educational Learning Management System platform.',
     image:
-      'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://edu-connect-rust-eta.vercel.app',
     repoLink: 'https://github.com/deshan2004/Edu-Connect',
     isLive: true,
@@ -302,7 +302,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'High-performance 2D platformer developed using the Phaser 3 game engine.',
     image:
-      'https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://deshan2004.github.io/Sky-Drifter/',
     repoLink: 'https://github.com/deshan2004/Sky-Drifter',
     isLive: true,
@@ -324,7 +324,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'A sleek movie & TV show discovery web app with real-time data integration.',
     image:
-      'https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://deshan2004.github.io/CineMate/',
     repoLink: 'https://github.com/deshan2004/CineMate',
     isLive: true,
@@ -345,7 +345,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'Community-Powered Stray Dog Care & Rabies Prevention platform.',
     image:
-      'https://images.unsplash.com/photo-1543466835-00a7907e9de1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1543466835-00a7907e9de1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://deshan2004.github.io/TailWatch/',
     repoLink: 'https://github.com/deshan2004/TailWatch',
     isLive: true,
@@ -365,7 +365,7 @@ export const projectsData: ProjectItem[] = [
     category: 'Enterprise ERP Tool',
     description: 'Employee project management system built with PHP.',
     image:
-      'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://employee-project-managment-system.vercel.app',
     repoLink: 'https://github.com/deshan2004/employee-project-managment-system',
     isLive: true,
@@ -386,7 +386,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'Modular, menu-driven Python application featuring multiple guessing games.',
     image:
-      'https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://ultimate-guessing-game-python-ufca4jfzddoh3ovzjwg9dm.streamlit.app/',
     isLive: true,
     isMobileOrGame: true,
@@ -407,7 +407,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'Desktop-based interactive programming learning platform built with Python and Tkinter.',
     image:
-      'https://images.unsplash.com/photo-1531746790731-6c087fecd65a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1531746790731-6c087fecd65a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://github.com/deshan2004/ChatBot',
     tags: ['Python', 'Tkinter', 'EdTech'],
     challenge:
@@ -426,7 +426,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'Automated UI testing project to verify e-commerce search features using Selenium WebDriver.',
     image:
-      'https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://github.com/deshan2004/E-commerce-Website-Search-Automation',
     tags: ['Selenium', 'Java', 'Maven'],
     challenge:
@@ -445,7 +445,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'Java-based Airline Ticketing Centre featuring OOP architecture and automated waiting-list queues.',
     image:
-      'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://github.com/deshan2004/Airline-Ticketing-Centre-Program-',
     tags: ['Java', 'OOP', 'Queues'],
     challenge:
@@ -464,7 +464,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'Unit testing implementation for a Java BankAccount system using JUnit 5.',
     image:
-      'https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://github.com/deshan2004/BankAccount-Unit-Testing-JUnit',
     tags: ['Java', 'JUnit 5', 'SQA'],
     challenge:
@@ -483,7 +483,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'Statistical analysis of social media addiction among students using SPSS.',
     image:
-      'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75',
     link: 'https://github.com/deshan2004/student-social-media-analysis',
     tags: ['SPSS', 'Data Analysis'],
     challenge:

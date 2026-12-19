@@ -7,42 +7,72 @@ interface SeamlessBackgroundVideoProps {
 export function SeamlessBackgroundVideo({ src }: SeamlessBackgroundVideoProps) {
   const videoARef = useRef<HTMLVideoElement | null>(null);
   const videoBRef = useRef<HTMLVideoElement | null>(null);
-  const [mediaSrc, setMediaSrc] = useState<string>(src);
+  const [mediaSrc, setMediaSrc] = useState<string | null>(null);
+  const [isReady, setIsReady] = useState(false);
 
-  // Preload video into an in-memory Blob URL so loops never re-fetch or stall on disk/network seeks
+  // Defer video download until after initial page paint, and fetch once into Blob RAM
   useEffect(() => {
+    const conn = (
+      navigator as Navigator & {
+        connection?: { saveData?: boolean; effectiveType?: string };
+      }
+    ).connection;
+
+    if (
+      conn?.saveData ||
+      conn?.effectiveType === 'slow-2g' ||
+      conn?.effectiveType === '2g'
+    ) {
+      return;
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
     let objectUrl: string | null = null;
     let cancelled = false;
 
-    fetch(src)
-      .then((res) => (res.ok ? res.blob() : null))
-      .then((blob) => {
-        if (!blob || cancelled) return;
-        objectUrl = URL.createObjectURL(blob);
-        setMediaSrc(objectUrl);
-      })
-      .catch(() => {
-        // Keep direct src fallback if fetch fails
-      });
+    const timer = window.setTimeout(() => {
+      fetch(src)
+        .then((res) => (res.ok ? res.blob() : null))
+        .then((blob) => {
+          if (cancelled) return;
+          if (blob) {
+            objectUrl = URL.createObjectURL(blob);
+            setMediaSrc(objectUrl);
+          } else {
+            setMediaSrc(src);
+          }
+        })
+        .catch(() => {
+          if (!cancelled) {
+            setMediaSrc(src);
+          }
+        });
+    }, 350);
 
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
       if (objectUrl) {
         URL.revokeObjectURL(objectUrl);
       }
     };
   }, [src]);
 
-  // Dual-deck 60fps crossfade engine for seamless infinite playback with zero jump cuts or freeze
+  // Dual-deck 60fps crossfade engine (activates only once mediaSrc is ready)
   useEffect(() => {
+    if (!mediaSrc) return;
+
     const vidA = videoARef.current;
     const vidB = videoBRef.current;
     if (!vidA || !vidB) return;
 
     const decks = [vidA, vidB];
     const PLAYBACK_RATE = 0.72;
-    const FADE_WINDOW = 1.15; // seconds in video timeline
-    const END_SAFETY = 0.14; // finish crossfade before clip ever hits ended
+    const FADE_WINDOW = 1.15;
+    const END_SAFETY = 0.14;
 
     for (const v of decks) {
       v.defaultMuted = true;
@@ -55,7 +85,6 @@ export function SeamlessBackgroundVideo({ src }: SeamlessBackgroundVideoProps) {
     let isCrossfading = false;
     let rafId = 0;
 
-    // Initialize spatial stacking: active on bottom (opacity 1), standby on top (opacity 0)
     decks[0].style.zIndex = '1';
     decks[0].style.opacity = '1';
     decks[1].style.zIndex = '2';
@@ -68,20 +97,20 @@ export function SeamlessBackgroundVideo({ src }: SeamlessBackgroundVideoProps) {
       v.play().catch(() => {});
     };
 
-    // Start primary deck and park standby deck at decoded first frame
     decks[1].pause();
-    if (decks[1].readyState >= 1) {
-      decks[1].currentTime = 0.04;
-    }
     safePlay(decks[0]);
 
     const tick = () => {
+      if (document.hidden) {
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+
       const active = decks[activeIdx];
       const standby = decks[1 - activeIdx];
       const dur = active.duration;
 
-      // Resume if browser paused active video (e.g., returning from background tab)
-      if (active.paused && !document.hidden && active.readyState >= 2) {
+      if (active.paused && active.readyState >= 2) {
         if (dur && active.currentTime >= dur - END_SAFETY) {
           active.currentTime = 0.04;
         }
@@ -102,12 +131,10 @@ export function SeamlessBackgroundVideo({ src }: SeamlessBackgroundVideoProps) {
 
           const rawProgress = (active.currentTime - triggerTime) / FADE_WINDOW;
           const clamped = Math.min(Math.max(rawProgress, 0), 1);
-          // Smoothstep Hermite curve for ultra-organic cross-dissolve
           const smoothAlpha = clamped * clamped * (3 - 2 * clamped);
           standby.style.opacity = smoothAlpha.toFixed(4);
 
           if (clamped >= 1) {
-            // Incoming standby is now 100% opaque — promote it to active base with zero visual flash
             standby.style.zIndex = '1';
             standby.style.opacity = '1';
 
@@ -126,7 +153,10 @@ export function SeamlessBackgroundVideo({ src }: SeamlessBackgroundVideoProps) {
     };
 
     const handleVisibility = () => {
-      if (!document.hidden) {
+      if (document.hidden) {
+        decks[0].pause();
+        decks[1].pause();
+      } else {
         safePlay(decks[activeIdx]);
       }
     };
@@ -150,29 +180,35 @@ export function SeamlessBackgroundVideo({ src }: SeamlessBackgroundVideoProps) {
       aria-hidden="true"
       className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-navy-900"
     >
-      {/* Wrapper controls master background brightness so internal decks crossfade at full 0..1 alpha without brightness dip */}
-      <div className="absolute inset-0 opacity-45">
-        <video
-          ref={videoARef}
-          src={mediaSrc}
-          muted
-          playsInline
-          preload="auto"
-          disablePictureInPicture
-          onVolumeChange={muteLock}
-          className="absolute inset-0 w-full h-full object-cover scale-[1.02] will-change-[opacity]"
-        />
-        <video
-          ref={videoBRef}
-          src={mediaSrc}
-          muted
-          playsInline
-          preload="auto"
-          disablePictureInPicture
-          onVolumeChange={muteLock}
-          className="absolute inset-0 w-full h-full object-cover scale-[1.02] will-change-[opacity]"
-        />
-      </div>
+      {mediaSrc && (
+        <div
+          className={`absolute inset-0 transition-opacity duration-1000 ${
+            isReady ? 'opacity-45' : 'opacity-0'
+          }`}
+        >
+          <video
+            ref={videoARef}
+            src={mediaSrc}
+            muted
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+            onCanPlay={() => setIsReady(true)}
+            onVolumeChange={muteLock}
+            className="absolute inset-0 w-full h-full object-cover scale-[1.02] will-change-[opacity]"
+          />
+          <video
+            ref={videoBRef}
+            src={mediaSrc}
+            muted
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+            onVolumeChange={muteLock}
+            className="absolute inset-0 w-full h-full object-cover scale-[1.02] will-change-[opacity]"
+          />
+        </div>
+      )}
 
       {/* Readability Navy Vignette Overlay */}
       <div className="absolute inset-0 z-10 bg-gradient-to-b from-navy-900/65 via-navy-900/50 to-navy-900/75" />

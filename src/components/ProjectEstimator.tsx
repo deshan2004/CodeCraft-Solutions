@@ -93,25 +93,25 @@ export function ProjectEstimator({
   )}`;
 
   return (
-    <section id="estimator" className="py-24 relative z-10 bg-navy-800/25">
+    <section id="estimator" className="py-16 sm:py-24 relative z-10 bg-navy-800/25">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal className="text-center mb-14">
+        <Reveal className="text-center mb-10 sm:mb-14">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-cyan-400">
             <Sparkles className="w-3.5 h-3.5" />
             {copy.eyebrow}
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold mt-2 mb-4 text-white">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mt-2 mb-4 text-white">
             {copy.titlePre}{' '}
             <span className="text-cyan-400">{copy.titleHighlight}</span>
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-green-400 mx-auto rounded-full" />
-          <p className="text-gray-400 mt-5 max-w-2xl mx-auto">
+          <p className="text-gray-400 text-sm sm:text-base mt-4 sm:mt-5 max-w-2xl mx-auto">
             {copy.subtitle}
           </p>
         </Reveal>
 
         <Reveal delay={100}>
-          <div className="grid lg:grid-cols-12 gap-8 glass-panel rounded-3xl p-6 sm:p-9 border border-cyan-500/30 shadow-[0_20px_60px_rgba(0,0,0,0.45)]">
+          <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-9 border border-cyan-500/30 shadow-[0_20px_60px_rgba(0,0,0,0.45)]">
             {/* Left Configurator Controls */}
             <div className="lg:col-span-7 space-y-7">
               {/* Step 1: Platform */}
