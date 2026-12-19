@@ -228,7 +228,7 @@ const coreNodes = [
     detail: 'Blazing-fast, SEO-ready full-stack web platforms built to convert & scale.',
     icon: MonitorSmartphone,
     accent: 'cyan',
-    positionClass: 'top-2 left-2 sm:top-4 sm:left-4'
+    positionClass: 'top-1 left-0'
   },
   {
     id: 'mobile',
@@ -238,7 +238,7 @@ const coreNodes = [
     detail: 'Smooth, native-feel mobile applications engineered for engagement.',
     icon: Smartphone,
     accent: 'green',
-    positionClass: 'top-2 right-2 sm:top-4 sm:right-4'
+    positionClass: 'top-1 right-0'
   },
   {
     id: 'database',
@@ -248,7 +248,7 @@ const coreNodes = [
     detail: 'Secure, high-availability data architectures, real-time sync & cloud APIs.',
     icon: Database,
     accent: 'cyan',
-    positionClass: 'bottom-20 left-2 sm:bottom-24 sm:left-4'
+    positionClass: 'bottom-1 left-0'
   },
   {
     id: 'ai',
@@ -258,7 +258,7 @@ const coreNodes = [
     detail: 'Intelligent automation pipelines & zero-regression quality assurance.',
     icon: Cpu,
     accent: 'green',
-    positionClass: 'bottom-20 right-2 sm:bottom-24 sm:right-4'
+    positionClass: 'bottom-1 right-0'
   }
 ] as const;
 
@@ -376,28 +376,28 @@ export function InteractiveHeroCore({ onSelectService }: InteractiveHeroCoreProp
                 type="button"
                 onClick={() => setActiveNodeIndex(index)}
                 onMouseEnter={() => setActiveNodeIndex(index)}
-                className={`absolute z-20 ${node.positionClass} px-3 py-2 rounded-xl border text-left transition-all duration-300 cursor-pointer backdrop-blur-md flex items-center gap-2.5 ${
+                className={`absolute z-20 ${node.positionClass} max-w-[47.5%] px-2.5 py-2 rounded-xl border text-left transition-all duration-300 cursor-pointer backdrop-blur-md flex items-center gap-2 ${
                   isSelected
                     ? isCyan
-                      ? 'bg-navy-900/95 border-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.35)] scale-105'
-                      : 'bg-navy-900/95 border-green-400 shadow-[0_0_20px_rgba(74,222,128,0.35)] scale-105'
+                      ? 'bg-navy-900/95 border-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.35)] scale-[1.03]'
+                      : 'bg-navy-900/95 border-green-400 shadow-[0_0_20px_rgba(74,222,128,0.35)] scale-[1.03]'
                     : 'bg-navy-900/75 border-gray-700/80 hover:border-cyan-500/50 opacity-85 hover:opacity-100'
                 }`}
               >
                 <div
-                  className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                  className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
                     isCyan
                       ? 'bg-cyan-500/15 text-cyan-400'
                       : 'bg-green-500/15 text-green-400'
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="w-3.5 h-3.5" />
                 </div>
-                <div className="hidden sm:block">
-                  <div className="text-xs font-bold text-white leading-tight">
+                <div className="hidden sm:block min-w-0">
+                  <div className="text-xs font-bold text-white leading-tight truncate">
                     {node.label}
                   </div>
-                  <div className="text-[10px] text-gray-400 leading-tight mt-0.5">
+                  <div className="text-[10px] text-gray-400 leading-tight mt-0.5 truncate">
                     {node.tech}
                   </div>
                 </div>

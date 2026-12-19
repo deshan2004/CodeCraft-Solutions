@@ -1,6 +1,5 @@
 import {
   useEffect,
-  useRef,
   useState,
   type ChangeEvent,
   type FormEvent
@@ -51,6 +50,7 @@ import { ProcessTimeline } from './components/ProcessTimeline';
 import { ProjectCaseStudyModal } from './components/ProjectCaseStudyModal';
 import { ProjectEstimator } from './components/ProjectEstimator';
 import { QuickAssistant } from './components/QuickAssistant';
+import { SeamlessBackgroundVideo } from './components/SeamlessBackgroundVideo';
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
@@ -237,7 +237,6 @@ const heroParticles = [
 type ProjectFilterType = 'all' | 'new' | 'live' | 'mobile' | 'github';
 
 function App() {
-  const bgVideoRef = useRef<HTMLVideoElement | null>(null);
   const [lang, setLang] = useState<Language>('en');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -264,15 +263,6 @@ function App() {
   const [submitStatus, setSubmitStatus] = useState<string | null>(null);
 
   const t = uiCopy[lang];
-
-  useEffect(() => {
-    const vid = bgVideoRef.current;
-    if (!vid) return;
-    vid.defaultMuted = true;
-    vid.muted = true;
-    vid.volume = 0;
-    vid.play().catch(() => {});
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -426,27 +416,8 @@ function App() {
 
   return (
     <div className="relative min-h-screen text-gray-100 font-sans selection:bg-cyan-500/30">
-      {/* Fixed Full-Site Muted Background Video */}
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-navy-900"
-      >
-        <video
-          ref={bgVideoRef}
-          src="/tech-bg.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          disablePictureInPicture
-          onVolumeChange={(e) => {
-            e.currentTarget.muted = true;
-            e.currentTarget.volume = 0;
-          }}
-          className="w-full h-full object-cover opacity-45 scale-[1.02]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-navy-900/65 via-navy-900/50 to-navy-900/75" />
-      </div>
+      {/* Fixed Full-Site Seamless Dual-Deck Crossfade Muted Background Video */}
+      <SeamlessBackgroundVideo src="/tech-bg.mp4" />
 
       {/* Modern Interactive Navigation with Top Scroll Progress Bar & EN/සිං Switcher */}
       <nav
