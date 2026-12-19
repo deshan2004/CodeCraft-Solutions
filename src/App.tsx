@@ -35,9 +35,9 @@ import {
 } from 'lucide-react';
 import {
   CodeCraftIcon,
-  InteractiveHeroCore,
   OfficialBrandShowcase
 } from './components/CodeCraftLogo';
+import { HeroSplineRobot } from './components/HeroSplineRobot';
 import {
   AnimatedCounter,
   Reveal,
@@ -645,9 +645,9 @@ function App() {
               </div>
             </Reveal>
 
-            {/* Right Column: Interactive 3D CodeCraft Emblem Hub */}
+            {/* Right Column: Interactive 3D Spline AI Robot Showcase */}
             <Reveal direction="right" delay={140} className="lg:col-span-5">
-              <InteractiveHeroCore onSelectService={handleSelectService} />
+              <HeroSplineRobot onSelectService={handleSelectService} />
             </Reveal>
           </div>
         </div>
