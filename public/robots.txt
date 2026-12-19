@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://code-craft-solutions-six.vercel.app/sitemap.xml
