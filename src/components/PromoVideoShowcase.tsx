@@ -167,7 +167,7 @@ export function PromoVideoShowcase({
     <section
       id="showreel"
       ref={containerRef}
-      className="py-24 relative overflow-hidden bg-navy-900/70 border-y border-gray-800/70"
+      className="py-24 relative z-10 overflow-hidden bg-navy-900/40 border-y border-gray-800/70"
     >
       {/* Ambient Cinema Backlight Glow */}
       <div className="pointer-events-none absolute inset-0 z-0">

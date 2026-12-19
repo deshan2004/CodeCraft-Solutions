@@ -93,7 +93,7 @@ export function ProjectEstimator({
   )}`;
 
   return (
-    <section id="estimator" className="py-24 relative bg-navy-800/25">
+    <section id="estimator" className="py-24 relative z-10 bg-navy-800/25">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal className="text-center mb-14">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-cyan-400">

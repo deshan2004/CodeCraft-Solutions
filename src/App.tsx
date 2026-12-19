@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useRef,
   useState,
   type ChangeEvent,
   type FormEvent
@@ -236,6 +237,7 @@ const heroParticles = [
 type ProjectFilterType = 'all' | 'new' | 'live' | 'mobile' | 'github';
 
 function App() {
+  const bgVideoRef = useRef<HTMLVideoElement | null>(null);
   const [lang, setLang] = useState<Language>('en');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -262,6 +264,15 @@ function App() {
   const [submitStatus, setSubmitStatus] = useState<string | null>(null);
 
   const t = uiCopy[lang];
+
+  useEffect(() => {
+    const vid = bgVideoRef.current;
+    if (!vid) return;
+    vid.defaultMuted = true;
+    vid.muted = true;
+    vid.volume = 0;
+    vid.play().catch(() => {});
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -414,7 +425,29 @@ function App() {
   )}`;
 
   return (
-    <div className="min-h-screen bg-navy-900 text-gray-100 font-sans selection:bg-cyan-500/30">
+    <div className="relative min-h-screen text-gray-100 font-sans selection:bg-cyan-500/30">
+      {/* Fixed Full-Site Muted Background Video */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-navy-900"
+      >
+        <video
+          ref={bgVideoRef}
+          src="/tech-bg.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          disablePictureInPicture
+          onVolumeChange={(e) => {
+            e.currentTarget.muted = true;
+            e.currentTarget.volume = 0;
+          }}
+          className="w-full h-full object-cover opacity-45 scale-[1.02]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-navy-900/65 via-navy-900/50 to-navy-900/75" />
+      </div>
+
       {/* Modern Interactive Navigation with Top Scroll Progress Bar & EN/සිං Switcher */}
       <nav
         className={`fixed w-full z-50 transition-all duration-300 ${
@@ -553,7 +586,7 @@ function App() {
       </nav>
 
       {/* 1. Modern Interactive Hero Section */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden cyber-grid">
+      <section className="relative z-10 pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden cyber-grid">
         {/* Ambient Neon Orbs & Floating Glowing Particles */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           <div className="absolute top-20 left-1/6 w-96 h-96 bg-cyan-500/20 rounded-full blur-[130px]" />
@@ -653,7 +686,7 @@ function App() {
       <TechMarquee />
 
       {/* 1.5 Animated Count-Up Stats Section */}
-      <section className="py-12 border-b border-gray-800/80 bg-navy-900/80 backdrop-blur-md relative z-10">
+      <section className="py-12 border-b border-gray-800/80 bg-navy-900/40 backdrop-blur-sm relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {t.stats.map((stat, idx) => (
@@ -680,7 +713,7 @@ function App() {
       {/* 2. About Us Section — Featuring Interactive Cleaned db.png Brand Seal */}
       <section
         id="about"
-        className="py-24 bg-navy-800/30 relative overflow-hidden"
+        className="py-24 bg-navy-800/25 relative z-10 overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid lg:grid-cols-2 gap-14 items-center">
@@ -729,7 +762,7 @@ function App() {
       <PromoVideoShowcase playWithSoundSignal={playWithSoundSignal} />
 
       {/* 3. Services Section with Interactive Spotlight Cards */}
-      <section id="services" className="py-24 relative">
+      <section id="services" className="py-24 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="text-center mb-16">
             <span className="text-xs font-bold uppercase tracking-widest text-green-400">
@@ -812,7 +845,7 @@ function App() {
       <ProcessTimeline lang={lang} />
 
       {/* 3.5 Interactive Tech Stack */}
-      <section id="tech" className="py-24 relative bg-navy-800/20">
+      <section id="tech" className="py-24 relative z-10 bg-navy-800/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="text-center mb-12">
             <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">
@@ -932,7 +965,7 @@ function App() {
       </section>
 
       {/* 4. Featured & Latest Projects with Interactive Case Study Modal */}
-      <section id="projects" className="py-24 bg-navy-800/30">
+      <section id="projects" className="py-24 relative z-10 bg-navy-800/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="text-center mb-10">
             <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">
@@ -1174,7 +1207,7 @@ function App() {
       <ProjectEstimator lang={lang} onPrefillContact={handlePrefillContact} />
 
       {/* 4.5 Service Packages (Tailored Quotes + Direct WhatsApp Connect) */}
-      <section id="packages" className="py-24 relative bg-navy-900/50">
+      <section id="packages" className="py-24 relative z-10 bg-navy-900/35">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="text-center mb-16">
             <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">
@@ -1375,7 +1408,7 @@ function App() {
       </section>
 
       {/* Sri Lankan Client Testimonials (Sinhala & English Mix) */}
-      <section className="py-24 bg-navy-800/30 relative overflow-hidden">
+      <section className="py-24 bg-navy-800/25 relative z-10 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="text-center mb-16">
             <span className="text-xs font-bold uppercase tracking-widest text-green-400">
@@ -1489,7 +1522,7 @@ function App() {
       </section>
 
       {/* Interactive FAQ Accordion */}
-      <section className="py-24 relative">
+      <section className="py-24 relative z-10">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="text-center mb-16">
             <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">
@@ -1552,7 +1585,7 @@ function App() {
       {/* 5. Footer & Contact */}
       <section
         id="contact"
-        className="pt-24 pb-12 relative overflow-hidden bg-navy-800/20 border-t border-gray-800/80"
+        className="pt-24 pb-12 relative z-10 overflow-hidden bg-navy-900/45 border-t border-gray-800/80"
       >
         <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
           <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-cyan-500/20 rounded-full blur-[150px]" />

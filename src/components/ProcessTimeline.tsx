@@ -104,7 +104,7 @@ export function ProcessTimeline({ lang }: ProcessTimelineProps) {
   return (
     <section
       id="process"
-      className="py-24 relative bg-navy-900/60 border-y border-gray-800/70 overflow-hidden"
+      className="py-24 relative z-10 bg-navy-900/35 border-y border-gray-800/70 overflow-hidden"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >

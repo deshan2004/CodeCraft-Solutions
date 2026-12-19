@@ -188,10 +188,10 @@ export function TechMarquee() {
   const doubled = [...marqueeItems, ...marqueeItems];
 
   return (
-    <div className="relative w-full overflow-hidden py-4 bg-navy-900/70 border-b border-gray-800/70">
+    <div className="relative z-10 w-full overflow-hidden py-4 bg-navy-900/40 backdrop-blur-sm border-b border-gray-800/70">
       {/* Left & Right Soft Fade Masks */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-32 bg-gradient-to-r from-navy-900 to-transparent z-10" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-20 sm:w-32 bg-gradient-to-l from-navy-900 to-transparent z-10" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-32 bg-gradient-to-r from-navy-900/85 to-transparent z-10" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-20 sm:w-32 bg-gradient-to-l from-navy-900/85 to-transparent z-10" />
 
       <div className="animate-marquee gap-4 items-center">
         {doubled.map((tech, idx) => (
