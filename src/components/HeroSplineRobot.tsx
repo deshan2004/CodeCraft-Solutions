@@ -108,31 +108,14 @@ function InteractiveVectorRobot({
   onTap
 }: InteractiveVectorRobotProps) {
   const [look, setLook] = useState({ x: 0, y: 0 });
+  const pointerPositionRef = useRef({ x: 0, y: 0 });
+  const pointerFrameRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const updateLook = (clientX: number, clientY: number) => {
-      const nx = (clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
-      const ny = (clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
-      setLook({
-        x: Math.max(-1, Math.min(1, nx)),
-        y: Math.max(-1, Math.min(1, ny))
-      });
-    };
-
-    const onPointer = (e: PointerEvent) => updateLook(e.clientX, e.clientY);
-    const onTouch = (e: TouchEvent) => {
-      if (e.touches[0]) {
-        updateLook(e.touches[0].clientX, e.touches[0].clientY);
-      }
-    };
-
-    window.addEventListener('pointermove', onPointer, { passive: true });
-    window.addEventListener('touchstart', onTouch, { passive: true });
-    window.addEventListener('touchmove', onTouch, { passive: true });
     return () => {
-      window.removeEventListener('pointermove', onPointer);
-      window.removeEventListener('touchstart', onTouch);
-      window.removeEventListener('touchmove', onTouch);
+      if (pointerFrameRef.current !== null) {
+        window.cancelAnimationFrame(pointerFrameRef.current);
+      }
     };
   }, []);
 
@@ -145,6 +128,28 @@ function InteractiveVectorRobot({
     <button
       type="button"
       onClick={onTap}
+      onPointerMove={(event) => {
+        if (event.pointerType === 'touch') return;
+
+        const bounds = event.currentTarget.getBoundingClientRect();
+        pointerPositionRef.current = {
+          x: Math.max(-1, Math.min(1, ((event.clientX - bounds.left) / bounds.width - 0.5) * 2)),
+          y: Math.max(-1, Math.min(1, ((event.clientY - bounds.top) / bounds.height - 0.5) * 2))
+        };
+        if (pointerFrameRef.current !== null) return;
+
+        pointerFrameRef.current = window.requestAnimationFrame(() => {
+          setLook(pointerPositionRef.current);
+          pointerFrameRef.current = null;
+        });
+      }}
+      onPointerLeave={() => {
+        if (pointerFrameRef.current !== null) {
+          window.cancelAnimationFrame(pointerFrameRef.current);
+          pointerFrameRef.current = null;
+        }
+        setLook({ x: 0, y: 0 });
+      }}
       aria-label="CraftAI Interactive Robot"
       className="relative flex items-center justify-center w-56 h-64 sm:w-64 sm:h-72 animate-float focus:outline-none cursor-pointer bg-transparent"
     >
