@@ -6,8 +6,21 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="alternate icon" type="image/png" href="/db.png" />
   <link rel="apple-touch-icon" href="/db.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0a0f1c" />
+
+  <!-- Search Engine Crawling & Indexing -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <!-- Google Search Console Verification: Replace YOUR_VERIFICATION_CODE after registering on search.google.com/search-console -->
+  <!-- <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE" /> -->
+
+  <!-- Local SEO (Sri Lanka / Malabe) -->
+  <meta name="geo.region" content="LK-1" />
+  <meta name="geo.placename" content="Malabe, Colombo, Sri Lanka" />
+  <meta name="geo.position" content="6.9061;79.9696" />
+  <meta name="ICBM" content="6.9061, 79.9696" />
 
   <!-- Preconnect & Non-Blocking Font Loading for Fast FCP -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,25 +41,30 @@
     />
   </noscript>
 
-  <title>CodeCraft Solutions | Modern Web, Mobile App &amp; AI Software Engineering Sri Lanka</title>
+  <title>CodeCraft Solutions | Web &amp; Mobile App Development Company in Sri Lanka</title>
   <meta
     name="description"
-    content="CodeCraft Solutions is a Sri Lankan full-stack software agency building blazing-fast web applications, Flutter &amp; React Native mobile apps, cloud databases, and AI solutions."
+    content="CodeCraft Solutions is a leading software studio in Malabe, Sri Lanka specializing in Full-Stack Web Applications, Flutter &amp; React Native Mobile Apps, Cloud Databases, UI/UX Design, and AI Automation."
   />
   <meta
     name="keywords"
-    content="CodeCraft Solutions, Web Development Sri Lanka, Mobile App Development Sri Lanka, Software Company Malabe, Next.js, React, Flutter, Custom Software, Deshan Siriwardhana"
+    content="CodeCraft Solutions, CodeCraft Solutions Sri Lanka, Web Development Sri Lanka, Mobile App Development Sri Lanka, Software Company Malabe, Next.js Developer Sri Lanka, Flutter App Sri Lanka, Custom Software Sri Lanka, Deshan Siriwardhana, codecraftsolutions"
   />
   <meta name="author" content="CodeCraft Solutions" />
   <link rel="canonical" href="https://code-craft-solutions-six.vercel.app/" />
+  <link rel="alternate" hreflang="en" href="https://code-craft-solutions-six.vercel.app/" />
+  <link rel="alternate" hreflang="si-LK" href="https://code-craft-solutions-six.vercel.app/" />
+  <link rel="alternate" hreflang="x-default" href="https://code-craft-solutions-six.vercel.app/" />
 
   <!-- Open Graph / WhatsApp / LinkedIn / Facebook -->
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="si_LK" />
   <meta property="og:site_name" content="CodeCraft Solutions" />
   <meta property="og:url" content="https://code-craft-solutions-six.vercel.app/" />
   <meta
     property="og:title"
-    content="CodeCraft Solutions | Modern Web &amp; Mobile Software Studio"
+    content="CodeCraft Solutions | Modern Web &amp; Mobile Software Studio Sri Lanka"
   />
   <meta
     property="og:description"
@@ -56,6 +74,7 @@
     property="og:image"
     content="https://code-craft-solutions-six.vercel.app/og-banner.png"
   />
+  <meta property="og:image:alt" content="CodeCraft Solutions — Web, Mobile & AI Engineering" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
@@ -74,27 +93,166 @@
     content="https://code-craft-solutions-six.vercel.app/og-banner.png"
   />
 
-  <!-- Google Structured Data (JSON-LD) -->
+  <!-- Google Structured Data (@graph: Organization, LocalBusiness, WebSite, VideoObject, FAQPage) -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "CodeCraft Solutions",
-      "url": "https://code-craft-solutions-six.vercel.app/",
-      "logo": "https://code-craft-solutions-six.vercel.app/db.png",
-      "image": "https://code-craft-solutions-six.vercel.app/og-banner.png",
-      "description": "Full-stack web application development, custom mobile apps, cloud databases, UI/UX design, and AI software engineering agency in Sri Lanka.",
-      "telephone": "+94-78-177-6315",
-      "email": "codecraftsolutionslk@gmail.com",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Malabe",
-        "addressCountry": "LK"
-      },
-      "sameAs": [
-        "https://github.com/deshan2004",
-        "https://linkedin.com/in/deshan-siriwardhana-591763277",
-        "https://deshansiriwardhana.me"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://code-craft-solutions-six.vercel.app/#organization",
+          "name": "CodeCraft Solutions",
+          "alternateName": ["CodeCraft", "CodeCraft Solutions LK"],
+          "url": "https://code-craft-solutions-six.vercel.app/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://code-craft-solutions-six.vercel.app/db.png",
+            "width": 512,
+            "height": 512
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+94-78-177-6315",
+            "contactType": "customer service",
+            "areaServed": ["LK", "Worldwide"],
+            "availableLanguage": ["English", "Sinhala"]
+          },
+          "sameAs": [
+            "https://github.com/deshan2004",
+            "https://linkedin.com/in/deshan-siriwardhana-591763277",
+            "https://deshansiriwardhana.me"
+          ]
+        },
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://code-craft-solutions-six.vercel.app/#business",
+          "name": "CodeCraft Solutions",
+          "url": "https://code-craft-solutions-six.vercel.app/",
+          "image": "https://code-craft-solutions-six.vercel.app/og-banner.png",
+          "logo": "https://code-craft-solutions-six.vercel.app/db.png",
+          "description": "Full-stack web application development, custom mobile apps (Flutter & React Native), cloud databases, UI/UX design, and AI software engineering agency in Malabe, Sri Lanka.",
+          "telephone": "+94-78-177-6315",
+          "email": "codecraftsolutionslk@gmail.com",
+          "priceRange": "$$",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Malabe",
+            "addressRegion": "Western Province",
+            "postalCode": "10115",
+            "addressCountry": "LK"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 6.9061,
+            "longitude": 79.9696
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "Sri Lanka"
+          },
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "00:00",
+            "closes": "23:59"
+          },
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Software Engineering Services",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Full-Stack Web Development"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Mobile App Development (iOS & Android)"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Custom Software & AI Automation"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "UI/UX Design & QA Engineering"
+                }
+              }
+            ]
+          },
+          "sameAs": [
+            "https://github.com/deshan2004",
+            "https://linkedin.com/in/deshan-siriwardhana-591763277",
+            "https://deshansiriwardhana.me"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://code-craft-solutions-six.vercel.app/#website",
+          "url": "https://code-craft-solutions-six.vercel.app/",
+          "name": "CodeCraft Solutions",
+          "description": "Modern Web, Mobile App & AI Software Engineering Studio in Sri Lanka",
+          "inLanguage": ["en", "si"],
+          "publisher": {
+            "@id": "https://code-craft-solutions-six.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "VideoObject",
+          "name": "CodeCraft Solutions — Official Brand Showreel",
+          "description": "30-second overview of CodeCraft Solutions' web development, mobile apps, custom software, UI/UX design, and selected projects.",
+          "thumbnailUrl": "https://code-craft-solutions-six.vercel.app/og-banner.png",
+          "uploadDate": "2026-12-18",
+          "duration": "PT30S",
+          "contentUrl": "https://code-craft-solutions-six.vercel.app/codecraft_promo_final.mp4"
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is your typical project timeline?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Project timelines vary depending on complexity, but typically a standard web application takes between 2 to 6 weeks from initial consultation to final delivery."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you provide ongoing support after deployment?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes! We offer maintenance packages to ensure your application remains secure, up-to-date, and continues to perform optimally."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you integrate custom databases, dashboards, and existing APIs?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Absolutely. We architect scalable database solutions using PostgreSQL, Supabase, MySQL, MongoDB, and Firebase, complete with secure admin dashboards and third-party API integrations."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do we get started?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Use our interactive Project Scope Builder, connect directly on WhatsApp (+94 78 177 6315), or fill out the contact form to book a free 15-minute consultation."
+              }
+            }
+          ]
+        }
       ]
     }
   </script>

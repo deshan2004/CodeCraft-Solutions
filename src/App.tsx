@@ -671,7 +671,10 @@ function App() {
 
             {/* Right Column: Interactive 3D Spline AI Robot Showcase */}
             <Reveal direction="right" delay={140} className="lg:col-span-5">
-              <HeroSplineRobot onSelectService={handleSelectService} />
+              <HeroSplineRobot
+                lang={lang}
+                onSelectService={handleSelectService}
+              />
             </Reveal>
           </div>
         </div>

@@ -89,6 +89,17 @@
   }
 }
 
+@keyframes voiceWave {
+  0%, 100% {
+    transform: scaleY(0.32);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
 @keyframes marqueeScroll {
   0% {
     transform: translateX(0%);

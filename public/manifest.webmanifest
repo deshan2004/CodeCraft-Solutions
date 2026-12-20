@@ -1,0 +1,22 @@
+{
+  "name": "CodeCraft Solutions",
+  "short_name": "CodeCraft",
+  "description": "Modern Web, Mobile App & AI Software Engineering Studio in Sri Lanka.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0f1c",
+  "theme_color": "#0a0f1c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/db.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
