@@ -480,24 +480,18 @@ export function HeroSplineRobot({
       const rect = stage.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
         const devicePixelRatio = window.devicePixelRatio || 1;
-        const canvasHeight = isMobileDevice
-          ? Math.min(rect.height, rect.width / 1.6)
-          : rect.height;
-        const dpr = Math.min(
-          devicePixelRatio,
-          isMobileDevice ? 1 : 2
-        );
-        canvas.style.height = `${canvasHeight}px`;
+        const dpr = Math.min(devicePixelRatio, isMobileDevice ? 0.85 : 2);
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
         if (splineApp && typeof splineApp.setSize === 'function') {
           const renderScale = dpr / devicePixelRatio;
           splineApp.setSize(
             rect.width * renderScale,
-            canvasHeight * renderScale
+            rect.height * renderScale
           );
-          canvas.style.width = '100%';
         } else {
           canvas.width = Math.round(rect.width * dpr);
-          canvas.height = Math.round(canvasHeight * dpr);
+          canvas.height = Math.round(rect.height * dpr);
         }
       }
     };
