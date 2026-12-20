@@ -329,15 +329,13 @@ export function HeroSplineRobot({
   }, []);
 
   return (
-    <div className="relative w-full flex flex-col items-center justify-between select-none rounded-3xl p-3 sm:p-4 overflow-hidden border border-cyan-400/35 shadow-[0_20px_70px_rgba(6,182,212,0.24)] bg-gradient-to-br from-[#0c3556] via-[#0c2642] to-[#0a3c42]">
-      {/* Rich Colored Cyber-Studio Backlight */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-12 -left-10 w-64 h-64 rounded-full bg-cyan-400/30 blur-[80px]" />
-        <div className="absolute top-1/3 right-0 w-64 h-64 rounded-full bg-emerald-400/25 blur-[85px]" />
-        <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 w-80 h-44 rounded-full bg-sky-400/30 blur-[70px]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 sm:w-80 sm:h-80 rounded-full border border-dashed border-cyan-300/30 animate-orbit" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-44 h-44 sm:w-64 sm:h-64 rounded-full border border-emerald-300/20 animate-orbit-reverse" />
-        <div className="absolute bottom-14 left-1/2 -translate-x-1/2 w-56 sm:w-72 h-10 rounded-[100%] bg-gradient-to-r from-cyan-400/30 via-emerald-300/40 to-cyan-400/30 blur-xl" />
+    <div className="relative w-full flex flex-col items-center justify-between select-none py-1">
+      {/* Ambient Circular Cyan & Emerald Glows (No outer box or frame) */}
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+        <div className="w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-cyan-400/25 via-sky-400/15 to-emerald-400/25 blur-[90px]" />
+        <div className="absolute w-56 h-56 sm:w-80 sm:h-80 rounded-full border border-dashed border-cyan-300/25 animate-orbit" />
+        <div className="absolute w-44 h-44 sm:w-64 sm:h-64 rounded-full border border-emerald-300/20 animate-orbit-reverse" />
+        <div className="absolute bottom-14 w-56 sm:w-72 h-10 rounded-[100%] bg-gradient-to-r from-cyan-400/25 via-emerald-300/30 to-cyan-400/25 blur-xl" />
       </div>
 
       {/* Top Row: Speaking Holographic Speech Bubble + Voice Toggle */}
@@ -404,10 +402,10 @@ export function HeroSplineRobot({
         </button>
       </div>
 
-      {/* Explicit-Height Mobile-Safe 3D WebGL Robot Stage (No mix-blend-mode/mask-image that breaks mobile WebGL!) */}
+      {/* Explicit-Height Transparent 3D WebGL Robot Stage (No inner box or frame) */}
       <div
         ref={stageRef}
-        className="relative z-10 w-full h-[270px] sm:h-[330px] lg:h-[370px] flex items-center justify-center my-2 overflow-hidden rounded-2xl"
+        className="relative z-10 w-full h-[270px] sm:h-[330px] lg:h-[370px] flex items-center justify-center my-2"
       >
         {hasError ? (
           <FallbackCyberRobot />
@@ -430,16 +428,6 @@ export function HeroSplineRobot({
               }`}
               style={{
                 filter: 'brightness(1.18) contrast(1.08) saturate(1.15)'
-              }}
-            />
-
-            {/* Soft Edge Vignette + Cyan/Emerald Rim Aura Overlay (100% Mobile WebGL Safe) */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-2xl"
-              style={{
-                background:
-                  'radial-gradient(ellipse 72% 76% at 50% 48%, rgba(34, 211, 238, 0.08) 0%, rgba(12, 53, 86, 0.25) 68%, rgba(12, 38, 66, 0.85) 100%)'
               }}
             />
           </>
