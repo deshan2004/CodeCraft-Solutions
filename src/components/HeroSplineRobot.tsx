@@ -63,6 +63,8 @@ interface SplineAppInstance {
   dispose: () => void;
   setBackgroundColor?: (color: string) => void;
   setSize?: (width: number, height: number) => void;
+  stop?: () => void;
+  play?: () => void;
 }
 
 interface SplineRuntimeModule {
@@ -236,13 +238,29 @@ export function HeroSplineRobot({
       if (!stage || !canvas) return;
       const rect = stage.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
-        canvas.width = Math.round(rect.width * Math.min(window.devicePixelRatio || 1, 2));
-        canvas.height = Math.round(rect.height * Math.min(window.devicePixelRatio || 1, 2));
+        const isMobile = window.innerWidth < 768;
+        const dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
         if (splineApp && typeof splineApp.setSize === 'function') {
           splineApp.setSize(rect.width, rect.height);
         }
       }
     };
+
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries[0]?.isIntersecting;
+        if (!splineApp) return;
+        if (visible && typeof splineApp.play === 'function') {
+          splineApp.play();
+        } else if (!visible && typeof splineApp.stop === 'function') {
+          splineApp.stop();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    visibilityObserver.observe(stage);
 
     const timer = window.setTimeout(async () => {
       try {
@@ -318,6 +336,7 @@ export function HeroSplineRobot({
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
+      visibilityObserver.disconnect();
       window.removeEventListener('resize', syncCanvasSize);
       window.removeEventListener('pointermove', handleGlobalPointerMove);
       window.removeEventListener('touchstart', handleTouchMove);

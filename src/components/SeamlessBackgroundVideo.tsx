@@ -10,8 +10,12 @@ export function SeamlessBackgroundVideo({ src }: SeamlessBackgroundVideoProps) {
   const [mediaSrc, setMediaSrc] = useState<string | null>(null);
   const [isReady, setIsReady] = useState(false);
 
-  // Defer video download until after initial page paint, and fetch once into Blob RAM
+  // Run dual-deck HD background video on desktop/tablet (>= 768px);
+  // On mobile (< 768px), skip heavy dual video decoders so mobile GPU/RAM stays free for smooth scrolling & 3D Robot without crashing.
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.innerWidth < 768) return;
+
     const conn = (
       navigator as Navigator & {
         connection?: { saveData?: boolean; effectiveType?: string };
@@ -61,7 +65,7 @@ export function SeamlessBackgroundVideo({ src }: SeamlessBackgroundVideoProps) {
     };
   }, [src]);
 
-  // Dual-deck 60fps crossfade engine (activates only once mediaSrc is ready)
+  // Dual-deck 60fps crossfade engine (desktop/tablet only)
   useEffect(() => {
     if (!mediaSrc) return;
 
@@ -180,9 +184,12 @@ export function SeamlessBackgroundVideo({ src }: SeamlessBackgroundVideoProps) {
       aria-hidden="true"
       className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-navy-900"
     >
+      {/* Mobile-safe lightweight ambient glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(34,211,238,0.12),_transparent_55%),radial-gradient(ellipse_at_bottom_left,_rgba(74,222,128,0.10),_transparent_55%)]" />
+
       {mediaSrc && (
         <div
-          className={`absolute inset-0 transition-opacity duration-1000 ${
+          className={`hidden md:block absolute inset-0 transition-opacity duration-1000 ${
             isReady ? 'opacity-45' : 'opacity-0'
           }`}
         >

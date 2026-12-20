@@ -439,7 +439,7 @@ function App() {
   )}`;
 
   return (
-    <div className="relative min-h-screen text-gray-100 font-sans selection:bg-cyan-500/30">
+    <div className="relative min-h-screen overflow-x-clip text-gray-100 font-sans selection:bg-cyan-500/30">
       {/* Fixed Full-Site Seamless Dual-Deck Crossfade Muted Background Video */}
       <SeamlessBackgroundVideo src="/tech-bg.mp4" />
 
