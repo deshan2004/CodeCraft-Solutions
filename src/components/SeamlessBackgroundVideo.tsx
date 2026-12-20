@@ -7,14 +7,8 @@ interface SeamlessBackgroundVideoProps {
 export function SeamlessBackgroundVideo({ src }: SeamlessBackgroundVideoProps) {
   const videoARef = useRef<HTMLVideoElement | null>(null);
   const videoBRef = useRef<HTMLVideoElement | null>(null);
-  const [mediaSrc, setMediaSrc] = useState<string | null>(null);
-  const [isReady, setIsReady] = useState(false);
-
-  // Run dual-deck HD background video on desktop/tablet (>= 768px);
-  // On mobile (< 768px), skip heavy dual video decoders so mobile GPU/RAM stays free for smooth scrolling & 3D Robot without crashing.
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (window.innerWidth < 768) return;
+  const [isVideoEnabled] = useState(() => {
+    if (typeof window === 'undefined') return false;
 
     const conn = (
       navigator as Navigator & {
@@ -22,52 +16,30 @@ export function SeamlessBackgroundVideo({ src }: SeamlessBackgroundVideoProps) {
       }
     ).connection;
 
-    if (
-      conn?.saveData ||
-      conn?.effectiveType === 'slow-2g' ||
-      conn?.effectiveType === '2g'
-    ) {
-      return;
-    }
+    return (
+      !conn?.saveData &&
+      conn?.effectiveType !== 'slow-2g' &&
+      conn?.effectiveType !== '2g' &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+  });
+  const [isMobile, setIsMobile] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(max-width: 767px)').matches
+  );
+  const [isReady, setIsReady] = useState(false);
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
-
-    let objectUrl: string | null = null;
-    let cancelled = false;
-
-    const timer = window.setTimeout(() => {
-      fetch(src)
-        .then((res) => (res.ok ? res.blob() : null))
-        .then((blob) => {
-          if (cancelled) return;
-          if (blob) {
-            objectUrl = URL.createObjectURL(blob);
-            setMediaSrc(objectUrl);
-          } else {
-            setMediaSrc(src);
-          }
-        })
-        .catch(() => {
-          if (!cancelled) {
-            setMediaSrc(src);
-          }
-        });
-    }, 350);
-
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-      if (objectUrl) {
-        URL.revokeObjectURL(objectUrl);
-      }
-    };
-  }, [src]);
-
-  // Dual-deck 60fps crossfade engine (desktop/tablet only)
   useEffect(() => {
-    if (!mediaSrc) return;
+    const breakpoint = window.matchMedia('(max-width: 767px)');
+    const updateIsMobile = () => setIsMobile(breakpoint.matches);
+    breakpoint.addEventListener('change', updateIsMobile);
+    return () => breakpoint.removeEventListener('change', updateIsMobile);
+  }, []);
+
+  // Use one decoder on mobile and the dual-deck crossfade on larger screens.
+  useEffect(() => {
+    if (!isVideoEnabled || isMobile) return;
 
     const vidA = videoARef.current;
     const vidB = videoBRef.current;
@@ -172,7 +144,7 @@ export function SeamlessBackgroundVideo({ src }: SeamlessBackgroundVideoProps) {
       cancelAnimationFrame(rafId);
       document.removeEventListener('visibilitychange', handleVisibility);
     };
-  }, [mediaSrc]);
+  }, [isMobile, isVideoEnabled]);
 
   const muteLock = (e: SyntheticEvent<HTMLVideoElement>) => {
     e.currentTarget.muted = true;
@@ -187,7 +159,24 @@ export function SeamlessBackgroundVideo({ src }: SeamlessBackgroundVideoProps) {
       {/* Mobile-safe lightweight ambient glow */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(34,211,238,0.12),_transparent_55%),radial-gradient(ellipse_at_bottom_left,_rgba(74,222,128,0.10),_transparent_55%)]" />
 
-      {mediaSrc && (
+      {isVideoEnabled && isMobile && (
+        <video
+          src={src}
+          muted
+          autoPlay
+          loop
+          playsInline
+          preload="auto"
+          disablePictureInPicture
+          onCanPlay={() => setIsReady(true)}
+          onVolumeChange={muteLock}
+          className={`absolute inset-0 w-full h-full object-cover scale-[1.02] transition-opacity duration-1000 ${
+            isReady ? 'opacity-45' : 'opacity-0'
+          }`}
+        />
+      )}
+
+      {isVideoEnabled && !isMobile && (
         <div
           className={`hidden md:block absolute inset-0 transition-opacity duration-1000 ${
             isReady ? 'opacity-45' : 'opacity-0'
@@ -195,8 +184,9 @@ export function SeamlessBackgroundVideo({ src }: SeamlessBackgroundVideoProps) {
         >
           <video
             ref={videoARef}
-            src={mediaSrc}
+            src={src}
             muted
+            autoPlay
             playsInline
             preload="auto"
             disablePictureInPicture
@@ -206,7 +196,7 @@ export function SeamlessBackgroundVideo({ src }: SeamlessBackgroundVideoProps) {
           />
           <video
             ref={videoBRef}
-            src={mediaSrc}
+            src={src}
             muted
             playsInline
             preload="auto"

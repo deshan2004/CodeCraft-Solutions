@@ -386,9 +386,7 @@ export function HeroSplineRobot({
   const stageRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
-  const [useLightweightRobot, setUseLightweightRobot] = useState<boolean>(() =>
-    isMobileOrIOSDevice()
-  );
+  const [useLightweightRobot, setUseLightweightRobot] = useState(false);
 
   // Robot speaking dialogue state
   const [lineIndex, setLineIndex] = useState(0);
@@ -464,7 +462,7 @@ export function HeroSplineRobot({
     };
   }, [voiceEnabled]);
 
-  // Initialize heavy Spline 3D WebGL scene ONLY on Desktop (prevents iPhone/Android WebKit OOM crashes)
+  // Render the same 3D scene on phones at a lower resolution to reduce GPU memory use.
   useEffect(() => {
     if (useLightweightRobot) return;
 
@@ -474,16 +472,31 @@ export function HeroSplineRobot({
 
     let cancelled = false;
     let splineApp: SplineAppInstance | null = null;
+    const isMobileDevice = isMobileOrIOSDevice();
 
     const syncCanvasSize = () => {
       if (!stage || !canvas) return;
       const rect = stage.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(rect.width * dpr);
-        canvas.height = Math.round(rect.height * dpr);
+        const devicePixelRatio = window.devicePixelRatio || 1;
+        const canvasHeight = isMobileDevice
+          ? Math.min(rect.height, rect.width / 1.6)
+          : rect.height;
+        const dpr = Math.min(
+          devicePixelRatio,
+          isMobileDevice ? 1 : 2
+        );
+        canvas.style.height = `${canvasHeight}px`;
         if (splineApp && typeof splineApp.setSize === 'function') {
-          splineApp.setSize(rect.width, rect.height);
+          const renderScale = dpr / devicePixelRatio;
+          splineApp.setSize(
+            rect.width * renderScale,
+            canvasHeight * renderScale
+          );
+          canvas.style.width = '100%';
+        } else {
+          canvas.width = Math.round(rect.width * dpr);
+          canvas.height = Math.round(canvasHeight * dpr);
         }
       }
     };
@@ -501,6 +514,11 @@ export function HeroSplineRobot({
       { threshold: 0.05 }
     );
     visibilityObserver.observe(stage);
+
+    const handleContextLost = () => {
+      if (!cancelled) setUseLightweightRobot(true);
+    };
+    canvas.addEventListener('webglcontextlost', handleContextLost);
 
     const timer = window.setTimeout(async () => {
       try {
@@ -536,7 +554,7 @@ export function HeroSplineRobot({
     }, 180);
 
     const handleGlobalPointerMove = (e: PointerEvent) => {
-      if (!canvas || e.target === canvas) return;
+      if (isMobileDevice || !canvas || e.target === canvas) return;
       if (window.scrollY > window.innerHeight * 1.4) return;
 
       const forwarded = new PointerEvent('pointermove', {
@@ -552,14 +570,17 @@ export function HeroSplineRobot({
     };
 
     window.addEventListener('resize', syncCanvasSize, { passive: true });
-    window.addEventListener('pointermove', handleGlobalPointerMove, {
-      passive: true
-    });
+    if (!isMobileDevice) {
+      window.addEventListener('pointermove', handleGlobalPointerMove, {
+        passive: true
+      });
+    }
 
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
       visibilityObserver.disconnect();
+      canvas.removeEventListener('webglcontextlost', handleContextLost);
       window.removeEventListener('resize', syncCanvasSize);
       window.removeEventListener('pointermove', handleGlobalPointerMove);
       if (splineApp) {
