@@ -88,52 +88,284 @@ async function loadSplineRuntime(): Promise<SplineRuntimeModule> {
   throw lastError ?? new Error('Unable to load Spline 3D runtime');
 }
 
-function FallbackCyberRobot() {
+function isMobileOrIOSDevice(): boolean {
+  if (typeof window === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  const isIOS =
+    /iPhone|iPad|iPod/i.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(ua);
+  return isIOS || isAndroid || window.innerWidth < 768;
+}
+
+interface InteractiveVectorRobotProps {
+  isSpeaking: boolean;
+  onTap: () => void;
+}
+
+function InteractiveVectorRobot({
+  isSpeaking,
+  onTap
+}: InteractiveVectorRobotProps) {
+  const [look, setLook] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const updateLook = (clientX: number, clientY: number) => {
+      const nx = (clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
+      const ny = (clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
+      setLook({
+        x: Math.max(-1, Math.min(1, nx)),
+        y: Math.max(-1, Math.min(1, ny))
+      });
+    };
+
+    const onPointer = (e: PointerEvent) => updateLook(e.clientX, e.clientY);
+    const onTouch = (e: TouchEvent) => {
+      if (e.touches[0]) {
+        updateLook(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    };
+
+    window.addEventListener('pointermove', onPointer, { passive: true });
+    window.addEventListener('touchstart', onTouch, { passive: true });
+    window.addEventListener('touchmove', onTouch, { passive: true });
+    return () => {
+      window.removeEventListener('pointermove', onPointer);
+      window.removeEventListener('touchstart', onTouch);
+      window.removeEventListener('touchmove', onTouch);
+    };
+  }, []);
+
+  const headTransform = `translate(${look.x * 7}px, ${look.y * 5}px) rotate(${
+    look.x * 5
+  }deg)`;
+  const eyeOffset = `translate(${look.x * 5}px, ${look.y * 3}px)`;
+
   return (
-    <div className="relative flex items-center justify-center w-52 h-56 sm:w-60 sm:h-64 animate-float">
+    <button
+      type="button"
+      onClick={onTap}
+      aria-label="CraftAI Interactive Robot"
+      className="relative flex items-center justify-center w-56 h-64 sm:w-64 sm:h-72 animate-float focus:outline-none cursor-pointer bg-transparent"
+    >
       <svg
-        viewBox="0 0 220 240"
+        viewBox="0 0 240 270"
         fill="none"
-        className="w-full h-full drop-shadow-[0_0_28px_rgba(34,211,238,0.45)]"
+        className="w-full h-full drop-shadow-[0_12px_32px_rgba(34,211,238,0.35)]"
       >
         <defs>
-          <linearGradient id="robBody" x1="30" y1="20" x2="190" y2="220" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#1e3a5f" />
-            <stop offset="50%" stopColor="#0f2744" />
-            <stop offset="100%" stopColor="#0a3b42" />
+          <linearGradient
+            id="cyberShell"
+            x1="40"
+            y1="20"
+            x2="200"
+            y2="250"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#334155" />
+            <stop offset="45%" stopColor="#1e293b" />
+            <stop offset="100%" stopColor="#0f172a" />
           </linearGradient>
-          <linearGradient id="robNeon" x1="40" y1="30" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+          <linearGradient
+            id="visorShell"
+            x1="75"
+            y1="30"
+            x2="165"
+            y2="115"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#0f172a" />
+            <stop offset="50%" stopColor="#1e293b" />
+            <stop offset="100%" stopColor="#091322" />
+          </linearGradient>
+          <linearGradient
+            id="neonTrim"
+            x1="40"
+            y1="30"
+            x2="200"
+            y2="220"
+            gradientUnits="userSpaceOnUse"
+          >
             <stop offset="0%" stopColor="#22d3ee" />
             <stop offset="100%" stopColor="#4ade80" />
           </linearGradient>
+          <linearGradient
+            id="visorGloss"
+            x1="80"
+            y1="32"
+            x2="155"
+            y2="85"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#22d3ee" stopOpacity="0" />
+          </linearGradient>
         </defs>
-        {/* Antenna */}
-        <line x1="110" y1="12" x2="110" y2="34" stroke="url(#robNeon)" strokeWidth="4" strokeLinecap="round" />
-        <circle cx="110" cy="10" r="6" fill="#4ade80" />
-        {/* Head */}
-        <rect x="64" y="34" width="92" height="68" rx="28" fill="url(#robBody)" stroke="url(#robNeon)" strokeWidth="3.5" />
-        {/* Visor */}
-        <rect x="76" y="48" width="68" height="36" rx="16" fill="#061426" stroke="#22d3ee" strokeWidth="2" />
-        {/* Glowing Eyes */}
-        <circle cx="95" cy="66" r="6" fill="#22d3ee" />
-        <circle cx="125" cy="66" r="6" fill="#4ade80" />
-        {/* Neck */}
-        <rect x="98" y="102" width="24" height="14" rx="4" fill="#0f2744" stroke="#22d3ee" strokeWidth="2" />
+
+        {/* Left & Right Articulated Arms */}
+        <g
+          style={{
+            transform: `rotate(${look.x * -4}deg)`,
+            transformOrigin: '60px 132px',
+            transition: 'transform 180ms ease-out'
+          }}
+        >
+          <rect
+            x="24"
+            y="128"
+            width="28"
+            height="68"
+            rx="14"
+            fill="url(#cyberShell)"
+            stroke="url(#neonTrim)"
+            strokeWidth="2.5"
+          />
+          <circle cx="38" cy="144" r="5" fill="#22d3ee" opacity="0.7" />
+        </g>
+
+        <g
+          style={{
+            transform: `rotate(${look.x * -4}deg)`,
+            transformOrigin: '180px 132px',
+            transition: 'transform 180ms ease-out'
+          }}
+        >
+          <rect
+            x="188"
+            y="128"
+            width="28"
+            height="68"
+            rx="14"
+            fill="url(#cyberShell)"
+            stroke="url(#neonTrim)"
+            strokeWidth="2.5"
+          />
+          <circle cx="202" cy="144" r="5" fill="#4ade80" opacity="0.7" />
+        </g>
+
         {/* Torso */}
         <path
-          d="M 60 120 C 60 112 160 112 160 120 L 148 192 C 146 202 74 202 72 192 Z"
-          fill="url(#robBody)"
-          stroke="url(#robNeon)"
-          strokeWidth="3.5"
+          d="M 62 126 C 62 114 178 114 178 126 L 164 210 C 161 222 79 222 76 210 Z"
+          fill="url(#cyberShell)"
+          stroke="url(#neonTrim)"
+          strokeWidth="3"
         />
-        {/* Chest Core */}
-        <circle cx="110" cy="154" r="14" fill="#061426" stroke="url(#robNeon)" strokeWidth="2.5" />
-        <circle cx="110" cy="154" r="6" fill="#22d3ee" />
-        {/* Arms */}
-        <rect x="30" y="122" width="22" height="58" rx="11" fill="url(#robBody)" stroke="url(#robNeon)" strokeWidth="3" />
-        <rect x="168" y="122" width="22" height="58" rx="11" fill="url(#robBody)" stroke="url(#robNeon)" strokeWidth="3" />
+        {/* Chest Power Core */}
+        <circle
+          cx="120"
+          cy="164"
+          r="18"
+          fill="#061426"
+          stroke="url(#neonTrim)"
+          strokeWidth="2.5"
+        />
+        <circle
+          cx="120"
+          cy="164"
+          r={isSpeaking ? '9' : '6.5'}
+          fill={isSpeaking ? '#4ade80' : '#22d3ee'}
+          className="transition-all duration-300"
+        />
+
+        {/* Upper Legs */}
+        <rect
+          x="82"
+          y="222"
+          width="28"
+          height="36"
+          rx="10"
+          fill="url(#cyberShell)"
+          stroke="url(#neonTrim)"
+          strokeWidth="2.5"
+        />
+        <rect
+          x="130"
+          y="222"
+          width="28"
+          height="36"
+          rx="10"
+          fill="url(#cyberShell)"
+          stroke="url(#neonTrim)"
+          strokeWidth="2.5"
+        />
+
+        {/* Neck */}
+        <rect
+          x="106"
+          y="102"
+          width="28"
+          height="16"
+          rx="5"
+          fill="#0f172a"
+          stroke="#22d3ee"
+          strokeWidth="2"
+        />
+
+        {/* Articulated Head Group (Tracks Touch & Pointer) */}
+        <g
+          style={{
+            transform: headTransform,
+            transformOrigin: '120px 72px',
+            transition: 'transform 160ms ease-out'
+          }}
+        >
+          {/* Helmet / Head Shell */}
+          <rect
+            x="72"
+            y="24"
+            width="96"
+            height="80"
+            rx="40"
+            fill="url(#visorShell)"
+            stroke="url(#neonTrim)"
+            strokeWidth="3"
+          />
+          {/* Glossy Top Visor Reflection */}
+          <path
+            d="M 86 44 C 98 28 142 28 154 44 C 140 52 100 52 86 44 Z"
+            fill="url(#visorGloss)"
+          />
+
+          {/* LED Matrix Eyes */}
+          <g
+            style={{
+              transform: eyeOffset,
+              transition: 'transform 140ms ease-out'
+            }}
+          >
+            {/* Left LED Eye */}
+            <rect
+              x="93"
+              y="62"
+              width="14"
+              height={isSpeaking ? '9' : '7'}
+              rx="4"
+              fill="#22d3ee"
+            />
+            {/* Right LED Eye */}
+            <rect
+              x="133"
+              y="62"
+              width="14"
+              height={isSpeaking ? '9' : '7'}
+              rx="4"
+              fill="#4ade80"
+            />
+            {/* Speaking Mouth Waveform Bar */}
+            <rect
+              x={isSpeaking ? '106' : '111'}
+              y="81"
+              width={isSpeaking ? '28' : '18'}
+              height="4"
+              rx="2"
+              fill="url(#neonTrim)"
+              opacity={isSpeaking ? '0.95' : '0.45'}
+              className="transition-all duration-200"
+            />
+          </g>
+        </g>
       </svg>
-    </div>
+    </button>
   );
 }
 
@@ -149,7 +381,9 @@ export function HeroSplineRobot({
   const stageRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
-  const [hasError, setHasError] = useState(false);
+  const [useLightweightRobot, setUseLightweightRobot] = useState<boolean>(() =>
+    isMobileOrIOSDevice()
+  );
 
   // Robot speaking dialogue state
   const [lineIndex, setLineIndex] = useState(0);
@@ -225,8 +459,10 @@ export function HeroSplineRobot({
     };
   }, [voiceEnabled]);
 
-  // Initialize Spline 3D Robot on ALL devices (Desktop, Tablet & Mobile!)
+  // Initialize heavy Spline 3D WebGL scene ONLY on Desktop (prevents iPhone/Android WebKit OOM crashes)
   useEffect(() => {
+    if (useLightweightRobot) return;
+
     const canvas = canvasRef.current;
     const stage = stageRef.current;
     if (!canvas || !stage) return;
@@ -238,8 +474,7 @@ export function HeroSplineRobot({
       if (!stage || !canvas) return;
       const rect = stage.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
-        const isMobile = window.innerWidth < 768;
-        const dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.round(rect.width * dpr);
         canvas.height = Math.round(rect.height * dpr);
         if (splineApp && typeof splineApp.setSize === 'function') {
@@ -290,7 +525,7 @@ export function HeroSplineRobot({
         setIsLoaded(true);
       } catch {
         if (!cancelled) {
-          setHasError(true);
+          setUseLightweightRobot(true);
         }
       }
     }, 180);
@@ -311,27 +546,10 @@ export function HeroSplineRobot({
       canvas.dispatchEvent(forwarded);
     };
 
-    const handleTouchMove = (e: TouchEvent) => {
-      if (!canvas || e.touches.length === 0) return;
-      const touch = e.touches[0];
-      const forwarded = new PointerEvent('pointermove', {
-        clientX: touch.clientX,
-        clientY: touch.clientY,
-        screenX: touch.screenX,
-        screenY: touch.screenY,
-        pointerId: 1,
-        pointerType: 'touch',
-        bubbles: false
-      });
-      canvas.dispatchEvent(forwarded);
-    };
-
     window.addEventListener('resize', syncCanvasSize, { passive: true });
     window.addEventListener('pointermove', handleGlobalPointerMove, {
       passive: true
     });
-    window.addEventListener('touchstart', handleTouchMove, { passive: true });
-    window.addEventListener('touchmove', handleTouchMove, { passive: true });
 
     return () => {
       cancelled = true;
@@ -339,22 +557,20 @@ export function HeroSplineRobot({
       visibilityObserver.disconnect();
       window.removeEventListener('resize', syncCanvasSize);
       window.removeEventListener('pointermove', handleGlobalPointerMove);
-      window.removeEventListener('touchstart', handleTouchMove);
-      window.removeEventListener('touchmove', handleTouchMove);
       if (splineApp) {
         splineApp.dispose();
       }
     };
-  }, []);
+  }, [useLightweightRobot]);
 
   return (
     <div className="relative w-full flex flex-col items-center justify-between select-none py-1">
       {/* Ambient Circular Cyan & Emerald Glows (No outer box or frame) */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-        <div className="w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-cyan-400/25 via-sky-400/15 to-emerald-400/25 blur-[90px]" />
+        <div className="w-60 h-60 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-cyan-400/25 via-sky-400/15 to-emerald-400/25 blur-[80px]" />
         <div className="absolute w-56 h-56 sm:w-80 sm:h-80 rounded-full border border-dashed border-cyan-300/25 animate-orbit" />
         <div className="absolute w-44 h-44 sm:w-64 sm:h-64 rounded-full border border-emerald-300/20 animate-orbit-reverse" />
-        <div className="absolute bottom-14 w-56 sm:w-72 h-10 rounded-[100%] bg-gradient-to-r from-cyan-400/25 via-emerald-300/30 to-cyan-400/25 blur-xl" />
+        <div className="absolute bottom-14 w-52 sm:w-72 h-10 rounded-[100%] bg-gradient-to-r from-cyan-400/25 via-emerald-300/30 to-cyan-400/25 blur-xl" />
       </div>
 
       {/* Top Row: Speaking Holographic Speech Bubble + Voice Toggle */}
@@ -421,13 +637,16 @@ export function HeroSplineRobot({
         </button>
       </div>
 
-      {/* Explicit-Height Transparent 3D WebGL Robot Stage (No inner box or frame) */}
+      {/* Explicit-Height 100% Transparent Robot Stage */}
       <div
         ref={stageRef}
         className="relative z-10 w-full h-[270px] sm:h-[330px] lg:h-[370px] flex items-center justify-center my-2"
       >
-        {hasError ? (
-          <FallbackCyberRobot />
+        {useLightweightRobot ? (
+          <InteractiveVectorRobot
+            isSpeaking={isTyping}
+            onTap={() => setLineIndex((prev) => (prev + 1) % lines.length)}
+          />
         ) : (
           <>
             {!isLoaded && (
