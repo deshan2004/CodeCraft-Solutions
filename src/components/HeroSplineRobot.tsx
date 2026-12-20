@@ -472,6 +472,7 @@ export function HeroSplineRobot({
 
     let cancelled = false;
     let splineApp: SplineAppInstance | null = null;
+    let contextRecoveryTimeout: number | null = null;
     const isMobileDevice = isMobileOrIOSDevice();
 
     const syncCanvasSize = () => {
@@ -515,10 +516,25 @@ export function HeroSplineRobot({
     );
     visibilityObserver.observe(stage);
 
-    const handleContextLost = () => {
-      if (!cancelled) setUseLightweightRobot(true);
+    const handleContextLost = (event: Event) => {
+      event.preventDefault();
+      if (contextRecoveryTimeout !== null) {
+        window.clearTimeout(contextRecoveryTimeout);
+      }
+      contextRecoveryTimeout = window.setTimeout(() => {
+        if (!cancelled) setUseLightweightRobot(true);
+      }, 5000);
+    };
+    const handleContextRestored = () => {
+      if (contextRecoveryTimeout !== null) {
+        window.clearTimeout(contextRecoveryTimeout);
+        contextRecoveryTimeout = null;
+      }
+      syncCanvasSize();
+      splineApp?.play?.();
     };
     canvas.addEventListener('webglcontextlost', handleContextLost);
+    canvas.addEventListener('webglcontextrestored', handleContextRestored);
 
     const timer = window.setTimeout(async () => {
       try {
@@ -579,8 +595,12 @@ export function HeroSplineRobot({
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
+      if (contextRecoveryTimeout !== null) {
+        window.clearTimeout(contextRecoveryTimeout);
+      }
       visibilityObserver.disconnect();
       canvas.removeEventListener('webglcontextlost', handleContextLost);
+      canvas.removeEventListener('webglcontextrestored', handleContextRestored);
       window.removeEventListener('resize', syncCanvasSize);
       window.removeEventListener('pointermove', handleGlobalPointerMove);
       if (splineApp) {

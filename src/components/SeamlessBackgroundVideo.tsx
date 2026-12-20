@@ -28,7 +28,38 @@ export function SeamlessBackgroundVideo({ src }: SeamlessBackgroundVideoProps) {
       typeof window !== 'undefined' &&
       window.matchMedia('(max-width: 767px)').matches
   );
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
   const [isReady, setIsReady] = useState(false);
+
+  useEffect(() => {
+    if (!isVideoEnabled) return;
+
+    let timeoutId = 0;
+    let idleCallbackId: number | undefined;
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (
+        callback: () => void,
+        options?: { timeout: number }
+      ) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (idleWindow.requestIdleCallback) {
+      idleCallbackId = idleWindow.requestIdleCallback(
+        () => setShouldLoadVideo(true),
+        { timeout: 1200 }
+      );
+    } else {
+      timeoutId = window.setTimeout(() => setShouldLoadVideo(true), 250);
+    }
+
+    return () => {
+      window.clearTimeout(timeoutId);
+      if (idleCallbackId !== undefined) {
+        idleWindow.cancelIdleCallback?.(idleCallbackId);
+      }
+    };
+  }, [isVideoEnabled]);
 
   useEffect(() => {
     const breakpoint = window.matchMedia('(max-width: 767px)');
@@ -159,7 +190,7 @@ export function SeamlessBackgroundVideo({ src }: SeamlessBackgroundVideoProps) {
       {/* Mobile-safe lightweight ambient glow */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(34,211,238,0.12),_transparent_55%),radial-gradient(ellipse_at_bottom_left,_rgba(74,222,128,0.10),_transparent_55%)]" />
 
-      {isVideoEnabled && isMobile && (
+      {isVideoEnabled && shouldLoadVideo && isMobile && (
         <video
           src={src}
           muted
@@ -176,7 +207,7 @@ export function SeamlessBackgroundVideo({ src }: SeamlessBackgroundVideoProps) {
         />
       )}
 
-      {isVideoEnabled && !isMobile && (
+      {isVideoEnabled && shouldLoadVideo && !isMobile && (
         <div
           className={`hidden md:block absolute inset-0 transition-opacity duration-1000 ${
             isReady ? 'opacity-45' : 'opacity-0'
@@ -199,7 +230,7 @@ export function SeamlessBackgroundVideo({ src }: SeamlessBackgroundVideoProps) {
             src={src}
             muted
             playsInline
-            preload="auto"
+            preload="none"
             disablePictureInPicture
             onVolumeChange={muteLock}
             className="absolute inset-0 w-full h-full object-cover scale-[1.02] will-change-[opacity]"

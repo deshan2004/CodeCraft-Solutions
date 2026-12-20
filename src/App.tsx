@@ -1887,6 +1887,8 @@ function App() {
               <img
                 src="/db.png"
                 alt="CodeCraft Solutions"
+                loading="lazy"
+                decoding="async"
                 className="w-7 h-7 rounded-full object-contain"
               />
               <p>
